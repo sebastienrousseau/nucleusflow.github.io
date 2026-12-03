@@ -75,4 +75,4 @@ Every stage enforces explicit upper bounds so untrusted or malformed files canno
 
 ## 5. Vulnerability Disclosure Policy (RFC 9116)
 
-Report suspected vulnerabilities privately via [GitHub Security Advisories](https://github.com/sebastienrousseau/nucleusflow/security/advisories/new) or by email to `sebastian.rousseau@gmail.com`. Machine-readable disclosure metadata is published at [`/.well-known/security.txt`](/.well-known/security.txt). Initial acknowledgement is provided within **48 hours**.
+Report suspected vulnerabilities privately via [GitHub Security Advisories](https://github.com/sebastienrousseau/nucleusflow/security/advisories/new). Machine-readable disclosure metadata is published at [`/.well-known/security.txt`](/.well-known/security.txt). Initial acknowledgement is provided within **48 hours**.

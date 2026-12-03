@@ -61,5 +61,5 @@ Have a question about embedding `nucleusflow` in your Rust service, migrating a 
 | :--- | :--- | :--- |
 | **Bug Reports &amp; Feature Requests** | [GitHub Issues (`nucleusflow`)](https://github.com/sebastienrousseau/nucleusflow/issues) | Public triage |
 | **Website &amp; Documentation Fixes** | [GitHub Issues (`nucleusflow.github.io`)](https://github.com/sebastienrousseau/nucleusflow.github.io/issues) | Public triage |
-| **Security Vulnerabilities** | [Private Security Advisory](https://github.com/sebastienrousseau/nucleusflow/security/advisories/new) or `sebastian.rousseau@gmail.com` | Within 48 hours |
+| **Security Vulnerabilities** | [Private Security Advisory](https://github.com/sebastienrousseau/nucleusflow/security/advisories/new) | Within 48 hours |
 | **Maintainer Profile** | [sebastienrousseau.com](https://sebastienrousseau.com/) | Direct |
