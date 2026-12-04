@@ -7,5 +7,5 @@ for everyone.
 
 ## Enforcement
 
-Report conduct concerns privately to `sebastian.rousseau@gmail.com`.
+Report conduct concerns privately through [GitHub private reporting](https://github.com/sebastienrousseau/nucleusflow.github.io/security/advisories/new).
 This policy is adapted from Contributor Covenant 2.1.
