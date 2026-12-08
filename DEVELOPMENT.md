@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Rust and `ssg` 0.0.69: `cargo install ssg --locked --version 0.0.69`
+- `ssg` 0.0.77, pinned in `mise.toml`: `mise install`
 - Python 3.12 or later
 - Node.js 24 or later
 

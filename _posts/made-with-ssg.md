@@ -1,16 +1,16 @@
 ---
 author: "Sebastien Rousseau"
 title: "Made with SSG & Skeletonic CSS | NucleusFlow Documentation"
-description: "How nucleusflow.com is compiled using the Rust Static Site Generator (ssg 0.0.69) and styled with the Skeletonic CSS Visage design system."
+description: "How nucleusflow.com is compiled using the Rust Static Site Generator (ssg 0.0.77) and styled with the Skeletonic CSS Visage design system."
 keywords: "made with ssg, rust static site generator, skeletonic css, visage theme, wcag 2.2 aaa"
 date: "2026-10-31T00:00:00+00:00"
 updated: "2026-10-31T00:00:00+00:00"
 apple_status_bar_style: "black-translucent"
 apple-touch-icon: "https://cloudcdn.pro/nucleusflow/v1/icons/192x192.png"
 banner: "https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg"
-canonical: "https://nucleusflow.com/made-with-ssg/index.html"
+canonical: "https://nucleusflow.com/made-with-ssg/"
 Category: "Legal"
-item_url: "https://nucleusflow.com/made-with-ssg/index.html"
+item_url: "https://nucleusflow.com/made-with-ssg/"
 lang: "en-GB"
 eyebrow: "Documentation Stack"
 headline: "Made with SSG & Skeletonic CSS"
@@ -20,20 +20,20 @@ locale: "en_GB"
 logo: "https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg"
 manifest: "/manifest.json"
 name: "NucleusFlow"
-permalink: "https://nucleusflow.com/made-with-ssg/index.html"
+permalink: "https://nucleusflow.com/made-with-ssg/"
 robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
 rss: "/rss.xml"
 short_name: "nucleusflow"
 subtitle: "How this documentation portal is compiled, fingerprinted, and audited."
 theme_color: "#11355c"
 twitter_card: "summary_large_image"
-url: "https://nucleusflow.com/made-with-ssg/index.html"
+url: "https://nucleusflow.com/made-with-ssg/"
 viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 ---
 
-## Built with Rust `ssg` (`v0.0.69`) &amp; Skeletonic CSS
+## Built with Rust `ssg` (`v0.0.77`) &amp; Skeletonic CSS
 
-The **`nucleusflow.com`** documentation portal is compiled using the [Static Site Generator (`ssg`)](https://static-site-generator.com/) (`v0.0.69`) and styled with [Skeletonic CSS](https://skeletonic.com/) (`Visage` design system).
+The **`nucleusflow.com`** documentation portal is compiled using the [Static Site Generator (`ssg`)](https://static-site-generator.com/) (`v0.0.77`) and styled with [Skeletonic CSS](https://skeletonic.com/) (`Visage` design system).
 
 ### Build &amp; Verification Pipeline
 

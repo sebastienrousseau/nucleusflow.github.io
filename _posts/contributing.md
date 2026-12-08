@@ -1,6 +1,6 @@
 ---
 author: "Sebastien Rousseau"
-title: "Contributing to NucleusFlow: Workflow, Quality Gates & Commit Standards"
+title: "Contributing to NucleusFlow: Workflow & Quality Gates"
 description: "Contributor guide for the NucleusFlow Rust library and documentation portal: branch naming, complexity ceilings, SSH-signed commits, and verification commands."
 keywords: "contribute to nucleusflow, rust open source contribution, nucleusflow development guide, make verify"
 date: "2026-10-31T00:00:00+00:00"
@@ -8,9 +8,9 @@ updated: "2026-10-31T00:00:00+00:00"
 apple_status_bar_style: "black-translucent"
 apple-touch-icon: "https://cloudcdn.pro/nucleusflow/v1/icons/192x192.png"
 banner: "https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg"
-canonical: "https://nucleusflow.com/contributing/index.html"
+canonical: "https://nucleusflow.com/contributing/"
 Category: "Legal"
-item_url: "https://nucleusflow.com/contributing/index.html"
+item_url: "https://nucleusflow.com/contributing/"
 lang: "en-GB"
 eyebrow: "Open Source"
 headline: "Contributing to NucleusFlow"
@@ -20,14 +20,14 @@ locale: "en_GB"
 logo: "https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg"
 manifest: "/manifest.json"
 name: "NucleusFlow"
-permalink: "https://nucleusflow.com/contributing/index.html"
+permalink: "https://nucleusflow.com/contributing/"
 robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
 rss: "/rss.xml"
 short_name: "nucleusflow"
 subtitle: "Engineering standards, verification gates, and pull request discipline."
 theme_color: "#11355c"
 twitter_card: "summary_large_image"
-url: "https://nucleusflow.com/contributing/index.html"
+url: "https://nucleusflow.com/contributing/"
 viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
 ---
 
@@ -57,7 +57,7 @@ cargo test --all-targets --all-features
 ### Documentation Website (`nucleusflow.github.io`)
 
 ```bash
-# Compile with ssg 0.0.69 and run all lint, test, and WCAG AAA audit suites
+# Compile with ssg 0.0.77 and run all lint, test, and WCAG AAA audit suites
 make verify
 ```
 

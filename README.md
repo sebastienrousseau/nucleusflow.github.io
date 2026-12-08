@@ -16,7 +16,7 @@
   <a href="https://nucleusflow.com"><img src="https://img.shields.io/badge/docs-nucleusflow.com-blue?style=for-the-badge&labelColor=555555&logo=googlechrome" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/nucleusflow.github.io"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/nucleusflow.github.io?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
-  <a href="https://static-site-generator.com/"><img src="https://img.shields.io/badge/SSG-0.0.69-93450a.svg?style=for-the-badge&logo=rust" alt="Built with Rust SSG" height="28" /></a>
+  <a href="https://static-site-generator.com/"><img src="https://img.shields.io/badge/SSG-0.0.77-93450a.svg?style=for-the-badge&logo=rust" alt="Built with Rust SSG" height="28" /></a>
 </p>
 
 ---
@@ -60,8 +60,8 @@
 Ensure `ssg` (Static Site Generator) and Python are installed:
 
 ```bash
-# Install the Rust static site generator
-cargo install ssg --locked --version 0.0.69
+# Install the Rust static site generator (version pinned in mise.toml)
+mise install
 
 # Clone the documentation repository
 git clone https://github.com/sebastienrousseau/nucleusflow.github.io.git
@@ -118,7 +118,7 @@ The `nucleusflow` suite provides end-to-end tooling for Rust content processing,
 
 | Area | Capability | Status |
 | :--- | :--- | :--- |
-| Static Generation | Rust SSG v0.0.69 + Visage layout compilation | Active |
+| Static Generation | Rust SSG v0.0.77 + nucleusflow theme layouts | Active |
 | Accessibility | 100% WCAG 2.2 Level AAA compliance (>= 7.0:1 contrast) | Verified |
 | Content Security | Strict Content-Security-Policy (CSP) with zero inline scripts | Enforced |
 | Integrity | SHA-384 Subresource Integrity (SRI) on all scripts and styles | Active |
@@ -143,7 +143,7 @@ Audit and regression suites are executed continuously on every commit:
 
 | Scenario | Result | Environment |
 | :--- | ---: | :--- |
-| Full Site Compilation (20 Pages) | < 2.0s | Rust `ssg` 0.0.69, 32 plugins |
+| Full Site Compilation (20 Pages) | < 2.0s | Rust `ssg` 0.0.77, 32 plugins |
 | NucleusFlow Core Single-Page Pipeline | ~28.0 µs | Criterion 0.8, Apple Silicon M4, Rust 1.89.0 |
 | Worst Light Mode Contrast Ratio | 7.09:1 | WCAG 2.2 AAA (Threshold >= 7.0:1) |
 | Worst Dark Mode Contrast Ratio | 8.10:1 | WCAG 2.2 AAA (Threshold >= 7.0:1) |
@@ -174,7 +174,7 @@ Site configuration is governed by `config/ssg.json` and `ssg.toml`:
 }
 ```
 
-Template layouts reside in `_layouts/` with Markdown articles under `_posts/`. Compiled web assets are mirrored to `docs/` for GitHub Pages distribution.
+Template layouts reside in `_layouts/` with Markdown articles under `_posts/`. The layouts come from the `nucleusflow` theme in [ssg-themes](https://github.com/sebastienrousseau/ssg-themes.github.io) (`make theme-sync`). The compiled site in `public/` is served by Cloudflare Workers static assets (`wrangler.jsonc`); see [`docs/WEBSITE-RUNBOOK.md`](docs/WEBSITE-RUNBOOK.md).
 
 ---
 
@@ -183,7 +183,7 @@ Template layouts reside in `_layouts/` with Markdown articles under `_posts/`. C
 ### Local Compilation & Contrast Verification
 
 ```bash
-# Compile Markdown content and layout templates into public/ and docs/
+# Compile Markdown content and layout templates into public/
 make build
 
 # Run mathematical color contrast verification
@@ -209,7 +209,7 @@ make validate
 make verify
 
 # Run HTML5 and WCAG structural validation
-npx html-validate "docs/**/*.html"
+npx html-validate "public/**/*.html"
 
 # Run color contrast compliance check
 python3 audit/contrast.py
@@ -225,7 +225,7 @@ Every deployment enforces strict cryptographic and architectural controls:
 
 - **Strict Content Security Policy**: Eliminates unsafe script evaluation and restricts asset loading.
 - **Air-Gapped Operation**: Zero outbound analytics, telemetry, or external tracking beacons.
-- **Supply Chain Assurance**: CycloneDX SBOM generated on every build (`docs/sbom.cdx.json`).
+- **Supply Chain Assurance**: CycloneDX SBOM generated on every build (`public/sbom.cdx.json`).
 
 Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 

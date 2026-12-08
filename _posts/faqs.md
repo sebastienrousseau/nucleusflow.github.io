@@ -2,13 +2,13 @@
 name: "NucleusFlow"
 short_name: "nucleusflow"
 title: "Frequently Asked Questions (FAQ) | NucleusFlow"
-description: "Answers to common questions about NucleusFlow: Rust MSRV (1.89.0), embedding the crate vs using the CLI, Handlebars vs Tera/Go templates, HTML sanitization, and licensing."
+description: "Common questions about NucleusFlow: Rust MSRV 1.89.0, embedding the crate or using the CLI, Handlebars vs Tera and Go templates, sanitization, licensing."
 keywords: "nucleusflow faq, rust static site generator questions, nucleusflow vs zola, nucleusflow vs hugo, handlebars rust template engine"
 author: "Sebastien Rousseau"
 date: "2026-10-31"
 language: "en-GB"
 layout: "faqs"
-permalink: "https://nucleusflow.com/faqs/index.html"
+permalink: "https://nucleusflow.com/faqs/"
 logo: "https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg"
 banner: "https://cloudcdn.pro/stocks/images/quantum-computer-room-1200.webp"
 eyebrow: "Questions & Answers"
@@ -158,9 +158,9 @@ lead: "Technical guidance on NucleusFlow's three-stage Rust architecture, suppor
 <h2>Have a question not listed here?</h2>
 <p>Explore the documentation guides, open an issue on GitHub, or contact the maintainer directly.</p>
 <div class="faq-help-actions">
-<a href="/getting-started/index.html" class="primary">Getting Started Guide</a>
+<a href="/getting-started/" class="primary">Getting Started Guide</a>
 <a href="https://github.com/sebastienrousseau/nucleusflow/issues" class="secondary" target="_blank" rel="noopener">GitHub Issues</a>
-<a href="/contact/index.html" class="secondary">Contact Support</a>
+<a href="/contact/" class="secondary">Contact Support</a>
 </div>
 </div>
 </div>

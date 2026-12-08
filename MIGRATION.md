@@ -64,5 +64,5 @@ nucleusflow serve --port 3000 --watch --dir public
 ## 3. Documentation Portal Standards (`nucleusflow.github.io`)
 
 * **Canonical Theme (`Visage`)**: All layouts in `_layouts/` inherit from `_layouts/base.html`, `_layouts/header.html`, and `_layouts/footer.html` using `{{#extends "base"}}` and `{{!content}}`.
-* **Header Search Slot**: Top navigation embeds `<span data-ssg-search></span>` inside `#navMenu`, which `ssg 0.0.69` populates at build time with `#ssg-search-btn`.
+* **Header Search Slot**: Top navigation embeds `<span data-ssg-search></span>` inside `#navMenu`, which `ssg 0.0.77` populates at build time with `#ssg-search-btn`.
 * **Verification Gate**: Run `make verify` to execute SPDX header checks, frontmatter validation, WCAG 2.2 AAA contrast verification, property tests, and `ssg audit`.

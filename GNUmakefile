@@ -9,7 +9,7 @@ include Makefile
 .PHONY: install uninstall
 install:
 	install -d "$(DOCDIR)"
-	cp -R docs/. "$(DOCDIR)/"
+	cp -R public/. "$(DOCDIR)/"
 
 uninstall:
 	rm -rf "$(DOCDIR)"

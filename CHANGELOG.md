@@ -11,7 +11,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
-- Bumped the `python-test` dependency group in `requirements/` (`hypothesis` 6.170.15).
+- Bumped the `python-test` dependency group in `requirements/` (`hypothesis` 6.170.15, then 6.170.28 from #10).
+- Bumped the GitHub Actions group from #11 (`actions/setup-node` 7.2.0, `github/codeql-action` 4.39.5, `ossf/scorecard-action` 2.6.0).
+- Hosting moved from GitHub Pages to Cloudflare Workers static assets (`wrangler.jsonc`, `worker/notFound.js`, `.github/workflows/deploy-cloudflare.yml`): a workers.dev preview on `feat/**` pushes and production on `main`; the missing-page response is the site's 404 page with status 404. The GitHub Pages deploy job is removed.
+- Built with `ssg` 0.0.77, pinned in `mise.toml` and installed in CI from the release archive with its SHA-256 checked.
+- The layouts are declared as the `nucleusflow` theme of ssg-themes; CI fails when `_layouts/` differs from the theme at its pinned commit (`make theme-sync`).
+- `public/` is the only build output; the built copy in `docs/` is removed, so `docs/` holds Markdown only. `scripts/prune-output.py` drops generator state, nested sitemap/feed/robots/manifest copies and Pages-only files, and publishes the 404 page as `404.html`.
+- The favicon loads from cloudcdn.pro like every other image.
+- Internal links, canonical URLs and permalinks use the directory form (`/x/`, not `/x/index.html`), and page titles and descriptions fit 60 and 110 to 160 characters.
+- `security.txt` names `https://nucleusflow.com/security/` as its policy.
+- Added `docs/WEBSITE-RUNBOOK.md`, the site's checklist against the website standard.
 
 ## [0.0.1] - 2026-10-31
 

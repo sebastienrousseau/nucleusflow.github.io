@@ -39,7 +39,7 @@ jobs:
         with:
           languages: ${{ matrix.language }}
           queries: +security-and-quality
-          # public/ and docs/ are generated output.
+          # public/ is generated output; docs/ holds Markdown only.
           config: |
             paths-ignore:
               - public

@@ -1,2 +1,0 @@
-User-agent: *
-Sitemap: https://nucleusflow.com/accessibility/index.html/sitemap.xml

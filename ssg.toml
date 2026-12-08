@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2024-2026 Sebastien Rousseau
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-# SSG v0.0.69 Configuration
+# SSG v0.0.77 Configuration
 # https://github.com/sebastienrousseau/ssg
 
 site_name = "NucleusFlow"
