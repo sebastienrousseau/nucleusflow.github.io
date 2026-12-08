@@ -129,7 +129,15 @@ from another repository); `doc.nucleusflow.com` only redirects there.
 ## 6. Release
 
 - [ ] feat/v0.0.2 pull request, preview checked, merged by the owner.
-  Pending: preview check, then `/tmp/nucleusflow.github.io/finish-release.sh`.
+  Preview checked 2026-12-08 on
+  `https://nucleusflow-preview.team-rousseau-account.workers.dev` (commit
+  275c6aa): `/` 200, `/no-such-page` 404 with the site's 404 page, `/404`
+  and `/404/` 404, all 18 sitemap pages 200 without redirect, both
+  security.txt paths 200, `/CNAME` and `/.ssg-plugin-cache.json` 404,
+  48 of 49 files byte-identical to `public/` (`sbom.cdx.json` differs
+  only in its timestamp and serial number), no development host, every
+  image from cloudcdn.pro. Pending: pull request and merge
+  (`/tmp/nucleusflow.github.io/finish-release.sh`).
 
 ## 7. Verification (live domain, after deploy)
 
