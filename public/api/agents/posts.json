@@ -1,7 +1,7 @@
 [
   {
     "date": "2026-10-31T00:00:00+00:00",
-    "description": "Learn about the engineering philosophy behind NucleusFlow, maintained by Sebastien Rousseau: memory-safe Rust, deterministic performance, and WCAG 2.2 Level AAA accessibility.",
+    "description": "The engineering philosophy behind NucleusFlow, maintained by Sebastien Rousseau: memory-safe Rust, deterministic performance and WCAG 2.2 AAA accessibility.",
     "locale": "en_GB",
     "tags": [],
     "title": "About NucleusFlow: Engineering Principles & Governance",
@@ -10,7 +10,7 @@
   },
   {
     "date": "2026-10-31T00:00:00+00:00",
-    "description": "WCAG 2.2 Level AAA accessibility compliance statement for nucleusflow.com: verified 7.0:1+ colour contrast ratios, keyboard navigation, semantic landmarks, and reduced motion.",
+    "description": "WCAG 2.2 Level AAA statement for nucleusflow.com: 7.0:1+ colour contrast, keyboard navigation, semantic landmarks and reduced motion support.",
     "locale": "en_GB",
     "tags": [],
     "title": "Accessibility Statement (WCAG 2.2 Level AAA) | NucleusFlow",
@@ -19,28 +19,28 @@
   },
   {
     "date": "2026-10-31T00:00:00+00:00",
-    "description": "Complete API reference for the nucleusflow Rust crate (v0.0.11) and CLI binary. Explore NucleusFlow, ContentProcessor, HandlebarsRenderer, HtmlGenerator, ConfigBuilder, core traits, and error types.",
+    "description": "API reference for the nucleusflow Rust crate (v0.0.11) and CLI: NucleusFlow, ContentProcessor, HandlebarsRenderer, HtmlGenerator, ConfigBuilder and errors.",
     "locale": "en_GB",
     "tags": [],
-    "title": "API & CLI Reference: NucleusFlow Rust Crate & Command-Line Interface",
+    "title": "API & CLI Reference: NucleusFlow Crate and CLI",
     "url": "https://nucleusflow.com/api/",
     "wordCount": 1132
   },
   {
     "date": "2026-10-31T00:00:00+00:00",
-    "description": "Deep dive into NucleusFlow's three-stage Rust architecture: ContentProcessor, HandlebarsRenderer with parking_lot::RwLock caching, HtmlGenerator, and Architectural Decision Records (ADRs).",
+    "description": "NucleusFlow's three-stage Rust architecture: ContentProcessor, HandlebarsRenderer with RwLock caching, HtmlGenerator, and the architecture decision records.",
     "locale": "en_GB",
     "tags": [],
-    "title": "Pipeline Architecture: Three-Stage Trait Design & Thread Safety",
+    "title": "Pipeline Architecture: Three-Stage Trait Design",
     "url": "https://nucleusflow.com/architecture/",
     "wordCount": 596
   },
   {
     "date": "2026-10-31T00:00:00+00:00",
-    "description": "Verified Criterion 0.8 micro-benchmarks for NucleusFlow on Apple Silicon (M4, Rust 1.89.0): ~4.2 µs Markdown + YAML parse, ~12.5 µs Handlebars render, ~8.1 µs HTML minification, and ~28.0 µs end-to-end.",
+    "description": "Criterion 0.8 benchmarks for NucleusFlow on Apple M4 (Rust 1.89.0): ~4.2 µs parse, ~12.5 µs render, ~8.1 µs minify and ~28.0 µs end to end per page.",
     "locale": "en_GB",
     "tags": [],
-    "title": "Performance Benchmarks: Sub-30 Microsecond Rust Content Pipeline",
+    "title": "Benchmarks: Sub-30 Microsecond Rust Content Pipeline",
     "url": "https://nucleusflow.com/benchmarks/",
     "wordCount": 433
   },
@@ -49,7 +49,7 @@
     "description": "Complete release history for the NucleusFlow Rust crate (v0.0.1 through v0.0.11) and the nucleusflow.com documentation portal.",
     "locale": "en_GB",
     "tags": [],
-    "title": "Release Changelog: NucleusFlow Library & Documentation History",
+    "title": "Changelog: NucleusFlow Library & Documentation",
     "url": "https://nucleusflow.com/changelog/",
     "wordCount": 200
   },
@@ -58,7 +58,7 @@
     "description": "Get in touch with the NucleusFlow maintainer for technical support, feature proposals, custom template integrations, or private security reporting.",
     "locale": "en_GB",
     "tags": [],
-    "title": "Contact & Support: NucleusFlow Discussions, Issues & Security",
+    "title": "Contact & Support: Discussions, Issues & Security",
     "url": "https://nucleusflow.com/contact/",
     "wordCount": 168
   },
@@ -67,49 +67,49 @@
     "description": "Contributor guide for the NucleusFlow Rust library and documentation portal: branch naming, complexity ceilings, SSH-signed commits, and verification commands.",
     "locale": "en_GB",
     "tags": [],
-    "title": "Contributing to NucleusFlow: Workflow, Quality Gates & Commit Standards",
+    "title": "Contributing to NucleusFlow: Workflow & Quality Gates",
     "url": "https://nucleusflow.com/contributing/",
     "wordCount": 185
   },
   {
     "date": "2026-10-31",
-    "description": "Answers to common questions about NucleusFlow: Rust MSRV (1.89.0), embedding the crate vs using the CLI, Handlebars vs Tera/Go templates, HTML sanitization, and licensing.",
+    "description": "Common questions about NucleusFlow: Rust MSRV 1.89.0, embedding the crate or using the CLI, Handlebars vs Tera and Go templates, sanitization, licensing.",
     "locale": "en-GB",
     "tags": [],
     "title": "Frequently Asked Questions (FAQ) | NucleusFlow",
     "url": "https://nucleusflow.com/faqs/",
-    "wordCount": 615
+    "wordCount": 620
   },
   {
     "date": "2026-10-31T00:00:00+00:00",
-    "description": "Complete specification of formats supported by NucleusFlow: CommonMark, GitHub Flavored Markdown (GFM), YAML 1.2 frontmatter, Handlebars (.hbs) templates, TOML configuration, and minified HTML5.",
+    "description": "Formats NucleusFlow supports: CommonMark, GitHub Flavored Markdown, YAML 1.2 frontmatter, Handlebars templates, TOML configuration and minified HTML5.",
     "locale": "en_GB",
     "tags": [],
-    "title": "Supported Formats: CommonMark, GFM, YAML 1.2, Handlebars & HTML5",
+    "title": "Supported Formats: CommonMark, GFM, YAML & Handlebars",
     "url": "https://nucleusflow.com/formats/",
     "wordCount": 681
   },
   {
     "date": "2026-10-31T00:00:00+00:00",
-    "description": "Install NucleusFlow via Cargo, Homebrew, Nix, or Docker. Scaffold a new static site or embed the three-stage Rust content processing pipeline in under five minutes.",
+    "description": "Install NucleusFlow with Cargo, Homebrew, Nix or Docker, then scaffold a static site or embed the three-stage Rust content pipeline in under five minutes.",
     "locale": "en_GB",
     "tags": [],
-    "title": "Getting Started with NucleusFlow: Rust CLI & Library Quickstart",
+    "title": "Getting Started with NucleusFlow: CLI & Library",
     "url": "https://nucleusflow.com/getting-started/",
     "wordCount": 575
   },
   {
     "date": "2026-10-31",
-    "description": "Fast, flexible, and secure static site generator and content processing pipeline in Rust. Parse CommonMark + GFM, render cached Handlebars templates, and minify HTML5 in ~28 microseconds per page with zero unsafe code.",
+    "description": "Fast, secure static site generator and content pipeline in Rust: CommonMark + GFM, cached Handlebars templates and minified HTML5 in ~28 µs per page.",
     "locale": "en-GB",
     "tags": [],
-    "title": "NucleusFlow: Fast, Secure Rust Static Site Generator & Content Pipeline",
+    "title": "NucleusFlow: Rust Static Site Generator & Content Pipeline",
     "url": "https://nucleusflow.com/index.html",
     "wordCount": 1038
   },
   {
     "date": "2026-10-31T00:00:00+00:00",
-    "description": "How nucleusflow.com is compiled using the Rust Static Site Generator (ssg 0.0.69) and styled with the Skeletonic CSS Visage design system.",
+    "description": "How nucleusflow.com is compiled using the Rust Static Site Generator (ssg 0.0.77) and styled with the Skeletonic CSS Visage design system.",
     "locale": "en_GB",
     "tags": [],
     "title": "Made with SSG & Skeletonic CSS | NucleusFlow Documentation",
@@ -127,16 +127,16 @@
   },
   {
     "date": "2026-10-31T00:00:00+00:00",
-    "description": "Privacy policy for nucleusflow.com and the NucleusFlow Rust crate: zero cookies, zero analytics beacons, zero telemetry, and strict Content Security Policy enforcement.",
+    "description": "Privacy policy for nucleusflow.com and the NucleusFlow crate: no cookies, no analytics beacons, no telemetry, and a strict Content Security Policy.",
     "locale": "en_GB",
     "tags": [],
     "title": "Privacy Policy: Zero Telemetry & Zero Cookies | NucleusFlow",
     "url": "https://nucleusflow.com/privacy/",
-    "wordCount": 174
+    "wordCount": 176
   },
   {
     "date": "2026-10-31T00:00:00+00:00",
-    "description": "NucleusFlow security architecture: #![forbid(unsafe_code)], property-tested path traversal rejection, HTML allowlist sanitization, bounded DoS budgets, and supply-chain verification.",
+    "description": "NucleusFlow security: #![forbid(unsafe_code)], property-tested path traversal rejection, HTML allowlist sanitization, bounded DoS budgets, supply chain checks.",
     "locale": "en_GB",
     "tags": [],
     "title": "Security & Memory Safety: Zero Unsafe Rust & XSS Defense",
@@ -163,10 +163,10 @@
   },
   {
     "date": "2026-10-31T00:00:00+00:00",
-    "description": "Production patterns for NucleusFlow: technical documentation portals, embedded Rust CMS pipelines, automated CI/CD release notes, and sanitized user-content rendering.",
+    "description": "Production patterns for NucleusFlow: technical documentation portals, embedded Rust CMS pipelines, CI/CD release notes and sanitized user content.",
     "locale": "en_GB",
     "tags": [],
-    "title": "Use Cases: Documentation Portals, Embedded Pipelines & CI/CD Publishing",
+    "title": "Use Cases: Documentation, Embedded Pipelines & CI/CD",
     "url": "https://nucleusflow.com/use-cases/",
     "wordCount": 314
   }

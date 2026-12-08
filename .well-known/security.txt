@@ -5,4 +5,4 @@ Contact: https://github.com/sebastienrousseau/nucleusflow/security/advisories/ne
 Expires: 2027-12-31T23:59:59.000Z
 Preferred-Languages: en
 Canonical: https://nucleusflow.com/.well-known/security.txt
-Policy: https://nucleusflow.com/security/index.html
+Policy: https://nucleusflow.com/security/

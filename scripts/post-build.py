@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2024-2026 Sebastien Rousseau
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-"""Post-build optimization, metadata synthesis, and deterministic docs/ sync."""
+"""Post-build optimization and metadata synthesis for the public/ tree."""
 
 from __future__ import annotations
 
@@ -8,9 +8,9 @@ import datetime
 import glob
 import json
 import os
-from pathlib import Path
 import re
 import shutil
+from pathlib import Path
 
 BASE_URL = "https://nucleusflow.com"
 EXCLUDED_PREFIXES = ("404", "offline")
@@ -33,7 +33,6 @@ LEGAL_DOCS = {
     "thanks",
     "made-with-ssg",
 }
-KEEP_DOCS = {"adr", "ARCHITECTURE.md", "packaging.md", "releases", ".git"}
 
 UNWRAP_TAGS = ("<div", "<section", "<details", "<table")
 AMP_RE = re.compile(r"&(?!(?:[a-zA-Z][a-zA-Z0-9]+|#\d+|#[xX][0-9a-fA-F]+);)")
@@ -74,7 +73,7 @@ def resolve_build_date() -> str:
     if epoch.isdigit():
         return (
             datetime.datetime.fromtimestamp(
-                int(epoch), tz=datetime.timezone.utc
+                int(epoch), tz=datetime.UTC
             )
             .date()
             .isoformat()
@@ -215,7 +214,7 @@ def build_llms_full(posts_dir: str, base_url: str) -> str:
 
 
 def write_static_meta(output_dir: str, base_url: str) -> None:
-    """Write RFC 9116 security.txt, CNAME, robots.txt, llms.txt, and favicon."""
+    """Write RFC 9116 security.txt, robots.txt, llms.txt and humans.txt."""
     with open(
         os.path.join(".well-known", "security.txt"), encoding="utf-8"
     ) as handle:
@@ -226,10 +225,6 @@ def write_static_meta(output_dir: str, base_url: str) -> None:
             os.path.join(output_dir, rel), "w", encoding="utf-8"
         ) as handle:
             handle.write(security_txt)
-
-    with open(os.path.join(output_dir, "CNAME"), "w", encoding="utf-8") as handle:
-        handle.write("nucleusflow.com\n")
-    Path(output_dir, ".nojekyll").write_text("", encoding="utf-8")
 
     if os.path.exists("robots.txt"):
         shutil.copy2("robots.txt", os.path.join(output_dir, "robots.txt"))
@@ -244,9 +239,6 @@ def write_static_meta(output_dir: str, base_url: str) -> None:
             os.path.join(output_dir, "llms-full.txt"), "w", encoding="utf-8"
         ) as handle:
             handle.write(build_llms_full("_posts", base_url))
-
-    if os.path.exists("favicon.ico"):
-        shutil.copy2("favicon.ico", os.path.join(output_dir, "favicon.ico"))
 
     if os.path.exists("sw.js"):
         shutil.copy2("sw.js", os.path.join(output_dir, "sw.js"))
@@ -338,36 +330,12 @@ def update_manifests(output_dir: str) -> None:
             json.dump(m_data, handle, indent=2)
 
 
-def sync_to_docs(output_dir: str, docs_dir: str) -> None:
-    """Synchronize compiled output_dir into docs_dir while preserving KEEP_DOCS."""
-    os.makedirs(docs_dir, exist_ok=True)
-    output_items = set(os.listdir(output_dir))
-    for item in os.listdir(docs_dir):
-        if item not in output_items and item not in KEEP_DOCS:
-            target = os.path.join(docs_dir, item)
-            if os.path.isdir(target):
-                shutil.rmtree(target)
-            else:
-                os.remove(target)
-
-    for item in output_items:
-        src = os.path.join(output_dir, item)
-        dst = os.path.join(docs_dir, item)
-        if os.path.isdir(src):
-            if os.path.exists(dst):
-                shutil.rmtree(dst)
-            shutil.copytree(src, dst)
-        else:
-            shutil.copy2(src, dst)
-
-
-def post_build(output_dir: str = "public", docs_dir: str = "docs") -> None:
-    """Run all post-build optimizations on output_dir and sync once to docs_dir."""
+def post_build(output_dir: str = "public") -> None:
+    """Run all post-build optimizations on output_dir."""
     url_count = write_sitemap(output_dir, BASE_URL)
     write_static_meta(output_dir, BASE_URL)
     process_html_files(output_dir, BASE_URL)
     update_manifests(output_dir)
-    sync_to_docs(output_dir, docs_dir)
     print(f"Post-build optimization complete ({url_count} URLs).")
 
 

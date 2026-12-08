@@ -1,14 +1,10 @@
-/**
- * SPDX-FileCopyrightText: 2024-2026 Sebastien Rousseau
- * SPDX-License-Identifier: Apache-2.0 OR MIT
- * Visage Interactive Client Engine - NucleusFlow
- */
+/* SPDX-License-Identifier: MIT
+ * Pipeline theme runtime: colour mode, navigation drawer, search slot, FAQ filter. */
 
 'use strict';
 
 (function () {
   var root = document.documentElement;
-  var searchIndex = null;
 
   /* 1. Visage 3-State Theme Engine */
   function applyTheme(mode) {
@@ -22,8 +18,11 @@
     }
 
     var state = document.getElementById('mode-state');
+    var button = document.getElementById('mode-toggle');
     if (state) {
-      state.textContent = mode.charAt(0).toUpperCase() + mode.slice(1);
+      var label = mode === 'system' ? state.getAttribute('data-label-system')
+        : button && button.getAttribute('data-label-' + mode);
+      state.textContent = label || mode;
     }
   }
 
@@ -35,6 +34,7 @@
       var val = root.getAttribute('data-theme');
       return val === 'light' || val === 'dark' ? val : 'system';
     }
+    applyTheme(currentMode());
     modeToggle.addEventListener('click', function () {
       var next = order[(order.indexOf(currentMode()) + 1) % order.length];
       applyTheme(next);
@@ -84,23 +84,6 @@
       nav.appendChild(btn);
     }
   }
-
-  function loadSearchIndex() {
-    if (searchIndex || typeof fetch !== 'function') return;
-    fetch('/search-index.json')
-      .then(function (res) { return res.ok ? res.json() : []; })
-      .then(function (data) { searchIndex = data; })
-      .catch(function () { searchIndex = []; });
-  }
-
-  function searchModal(open) {
-    var modal = document.getElementById('ssg-search-overlay') || document.getElementById('searchModal');
-    if (open) loadSearchIndex();
-    if (modal) {
-      modal.classList.toggle('active', open);
-    }
-  }
-  window.searchModal = searchModal;
 
   /* 4. Interactive FAQ Controller */
   function updateFaqCountLabel(countLabel, visibleCount, totalCount, query, currentCategory) {
@@ -180,8 +163,12 @@
 
     filterPills.forEach(function (pill) {
       pill.addEventListener('click', function () {
-        filterPills.forEach(function (p) { p.classList.remove('active'); });
+        filterPills.forEach(function (p) {
+          p.classList.remove('active');
+          p.setAttribute('aria-pressed', 'false');
+        });
         pill.classList.add('active');
+        pill.setAttribute('aria-pressed', 'true');
         state.category = pill.getAttribute('data-filter') || 'all';
         applyFilters();
       });
@@ -195,14 +182,26 @@
         state.query = '';
         state.category = 'all';
         filterPills.forEach(function (p) {
-          p.classList.toggle('active', p.getAttribute('data-filter') === 'all');
+          var isAll = p.getAttribute('data-filter') === 'all';
+          p.classList.toggle('active', isAll);
+          p.setAttribute('aria-pressed', String(isAll));
         });
         applyFilters();
       });
     }
   }
 
+  /* 5. A code block that still scrolls gets a tab stop, so its scroll
+     region is reachable from the keyboard. */
+  function initCodeBlocks() {
+    document.querySelectorAll('.content-body pre').forEach(function (pre) {
+      var scrolls = pre.scrollWidth > pre.clientWidth || pre.scrollHeight > pre.clientHeight;
+      if (scrolls && !pre.hasAttribute('tabindex')) pre.setAttribute('tabindex', '0');
+    });
+  }
+
   function init() {
+    initCodeBlocks();
     placeSearch();
     initThemeToggle();
     initNavigationDrawer();

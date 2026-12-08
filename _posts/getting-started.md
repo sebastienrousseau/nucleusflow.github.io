@@ -1,16 +1,16 @@
 ---
 author: "Sebastien Rousseau"
-title: "Getting Started with NucleusFlow: Rust CLI & Library Quickstart"
-description: "Install NucleusFlow via Cargo, Homebrew, Nix, or Docker. Scaffold a new static site or embed the three-stage Rust content processing pipeline in under five minutes."
+title: "Getting Started with NucleusFlow: CLI & Library"
+description: "Install NucleusFlow with Cargo, Homebrew, Nix or Docker, then scaffold a static site or embed the three-stage Rust content pipeline in under five minutes."
 keywords: "install nucleusflow, cargo install nucleusflow, rust static site generator tutorial, nucleusflow cli, nucleusflow rust example, nucleusflow.toml"
 date: "2026-10-31T00:00:00+00:00"
 updated: "2026-10-31T00:00:00+00:00"
 apple_status_bar_style: "black-translucent"
 apple-touch-icon: "https://cloudcdn.pro/nucleusflow/v1/icons/192x192.png"
 banner: "https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg"
-canonical: "https://nucleusflow.com/getting-started/index.html"
+canonical: "https://nucleusflow.com/getting-started/"
 Category: "Documentation"
-item_url: "https://nucleusflow.com/getting-started/index.html"
+item_url: "https://nucleusflow.com/getting-started/"
 lang: "en-GB"
 eyebrow: "Quickstart Guide"
 headline: "Getting Started with NucleusFlow"
@@ -20,15 +20,26 @@ locale: "en_GB"
 logo: "https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg"
 manifest: "/manifest.json"
 name: "NucleusFlow"
-permalink: "https://nucleusflow.com/getting-started/index.html"
+permalink: "https://nucleusflow.com/getting-started/"
 robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
 rss: "/rss.xml"
 short_name: "nucleusflow"
 subtitle: "Install the standalone CLI or embed the Rust crate in minutes."
 theme_color: "#11355c"
 twitter_card: "summary_large_image"
-url: "https://nucleusflow.com/getting-started/index.html"
+url: "https://nucleusflow.com/getting-started/"
 viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
+author_url: "https://sebastienrousseau.com/"
+copyright_year: "2026"
+licence_note: "Dual-licensed under Apache-2.0 or MIT."
+tagline: "Fast, flexible, and secure static site generator and content processing pipeline in Rust with zero unsafe code."
+license_url: "https://opensource.org/licenses/Apache-2.0"
+favicon_ico: "https://cloudcdn.pro/nucleusflow/v1/favicon.ico"
+touch_icon: "https://cloudcdn.pro/nucleusflow/v1/icons/192x192.png"
+img_origin: "https://cloudcdn.pro"
+form_origin: "https://formspree.io"
+og_locale: "en_GB"
+language: "en-GB"
 ---
 
 ## 1. Prerequisites &amp; Toolchain Floor
@@ -180,6 +191,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ## 5. Next Steps
 
-* **[Supported Formats](/formats/index.html)**: Explore CommonMark + GFM extensions, YAML 1.2 frontmatter, Handlebars helpers, and TOML configuration schemas.
-* **[API &amp; CLI Reference](/api/index.html)**: Inspect every public struct, trait, error variant, and CLI flag.
-* **[Pipeline Architecture](/architecture/index.html)**: Understand how the three-stage trait pipeline and `parking_lot::RwLock` template cache work under the hood.
+* **[Supported Formats](/formats/)**: Explore CommonMark + GFM extensions, YAML 1.2 frontmatter, Handlebars helpers, and TOML configuration schemas.
+* **[API &amp; CLI Reference](/api/)**: Inspect every public struct, trait, error variant, and CLI flag.
+* **[Pipeline Architecture](/architecture/)**: Understand how the three-stage trait pipeline and `parking_lot::RwLock` template cache work under the hood.

@@ -36,8 +36,8 @@
 <h1 id="hero-heading">Compile static pages in <em>microseconds.</em><br>Zero unsafe code. Zero telemetry.</h1>
 <p>An open-source, high-throughput static site generator and content processing pipeline engineered in pure memory-safe Rust. Converts CommonMark + GFM with YAML 1.2 frontmatter and cached Handlebars templates into validated, minified HTML5 in ~28.0 µs per page as both an embeddable crate and standalone CLI.</p>
 <div class="actions">
-<a class="primary" href="/getting-started/index.html">Install CLI &amp; Crate</a>
-<a href="/formats/index.html">Explore Supported Formats</a>
+<a class="primary" href="/getting-started/">Install CLI &amp; Crate</a>
+<a href="/formats/">Explore Supported Formats</a>
 </div>
 <ul class="hero-assurances">
 <li>#![forbid(unsafe_code)] Rust Core</li>
@@ -80,7 +80,7 @@
 <p class="lilac-label">Composable Rust Architecture</p>
 <h2 id="workflows-heading">Embeddable Pipeline for Modern Engineering</h2>
 <p>Stop maintaining separate Markdown parsers for backend services and monolithic binaries for documentation portals. Share the exact same trait-driven Rust pipeline across your CLI builds, CI/CD jobs, and web microservices.</p>
-<a class="primary" href="/use-cases/index.html">View Production Workflows <span aria-hidden="true">↗</span></a>
+<a class="primary" href="/use-cases/">View Production Workflows <span aria-hidden="true">↗</span></a>
 </div>
 </div>
 </section>
@@ -155,7 +155,7 @@
 <p class="lilac-label">High-Performance Pipeline</p>
 <h2 id="arch-heading">Deterministic Execution at Enterprise Scale</h2>
 <p>Engineered for documentation portals and backend services requiring bounded memory budgets, lock-free read concurrency, and zero unsafe blocks.</p>
-<a class="primary" href="/architecture/index.html">View Architecture Blueprint <span aria-hidden="true">↗</span></a>
+<a class="primary" href="/architecture/">View Architecture Blueprint <span aria-hidden="true">↗</span></a>
 </div>
 </div>
 </section>
@@ -167,8 +167,8 @@
 <h2 id="quickstart-heading">Install via Cargo, Homebrew, or Nix in Seconds</h2>
 <p>Run as a standalone CLI binary to scaffold, build, and live-serve static sites, or add the crate to your Cargo.toml to embed the pipeline in Rust.</p>
 <div class="actions">
-<a class="primary" href="/getting-started/index.html">Full Documentation →</a>
-<a href="/api/index.html">API &amp; CLI Reference</a>
+<a class="primary" href="/getting-started/">Full Documentation →</a>
+<a href="/api/">API &amp; CLI Reference</a>
 </div>
 </div>
 <div class="terminal-box">
@@ -198,7 +198,7 @@
 <h2 id="privacy-heading">Memory-safe Rust with strict input boundaries.</h2>
 <p>NucleusFlow enforces #![forbid(unsafe_code)] across every module (ADR-0001), rejects path traversal via property-tested sanitize_path (ADR-0003), sanitizes HTML against an explicit tag allowlist, and caps input budgets with zero outbound network calls.</p>
 </div>
-<a href="/security/index.html">Read Security Architecture <span aria-hidden="true">↓</span></a>
+<a href="/security/">Read Security Architecture <span aria-hidden="true">↓</span></a>
 </div>
 </section>
 
@@ -237,7 +237,7 @@
 </div>
 <div>
 <p>Get started in minutes with the Rust library crate or CLI binary across Linux, macOS, and Windows.</p>
-<a class="primary" href="/getting-started/index.html">Install NucleusFlow</a>
+<a class="primary" href="/getting-started/">Install NucleusFlow</a>
 </div>
 </div>
 </section>
@@ -393,9 +393,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ## 5. Next Steps
 
-* **[Supported Formats](/formats/index.html)**: Explore CommonMark + GFM extensions, YAML 1.2 frontmatter, Handlebars helpers, and TOML configuration schemas.
-* **[API &amp; CLI Reference](/api/index.html)**: Inspect every public struct, trait, error variant, and CLI flag.
-* **[Pipeline Architecture](/architecture/index.html)**: Understand how the three-stage trait pipeline and `parking_lot::RwLock` template cache work under the hood.
+* **[Supported Formats](/formats/)**: Explore CommonMark + GFM extensions, YAML 1.2 frontmatter, Handlebars helpers, and TOML configuration schemas.
+* **[API &amp; CLI Reference](/api/)**: Inspect every public struct, trait, error variant, and CLI flag.
+* **[Pipeline Architecture](/architecture/)**: Understand how the three-stage trait pipeline and `parking_lot::RwLock` template cache work under the hood.
 
 ---
 
@@ -909,15 +909,15 @@ Report suspected vulnerabilities privately via [GitHub Security Advisories](http
 <input type="search" class="faq-search-input" id="faqSearchInput" placeholder="Filter questions by keyword (e.g. Handlebars, YAML, MSRV, Sanitization, CLI)..." aria-label="Search frequently asked questions" />
 </div>
 
-<div class="faq-filter-pills" role="tablist" aria-label="FAQ Categories">
-<button class="faq-pill active" data-filter="all" type="button">All Questions <span class="pill-count">8</span></button>
-<button class="faq-pill" data-filter="architecture" type="button">Architecture &amp; API <span class="pill-count">3</span></button>
-<button class="faq-pill" data-filter="formats" type="button">Formats &amp; Templates <span class="pill-count">3</span></button>
-<button class="faq-pill" data-filter="security" type="button">Security &amp; Licensing <span class="pill-count">2</span></button>
+<div class="faq-filter-pills" role="group" aria-label="FAQ Categories">
+<button class="faq-pill active" data-filter="all" type="button" aria-pressed="true">All Questions <span class="pill-count">8</span></button>
+<button class="faq-pill" data-filter="architecture" type="button" aria-pressed="false">Architecture &amp; API <span class="pill-count">3</span></button>
+<button class="faq-pill" data-filter="formats" type="button" aria-pressed="false">Formats &amp; Templates <span class="pill-count">3</span></button>
+<button class="faq-pill" data-filter="security" type="button" aria-pressed="false">Security &amp; Licensing <span class="pill-count">2</span></button>
 </div>
 
 <div class="faq-action-bar">
-<span class="faq-count-label" id="faqCountLabel">Showing 8 of 8 questions</span>
+<span class="faq-count-label" id="faqCountLabel" aria-live="polite">Showing 8 of 8 questions</span>
 <button type="button" class="faq-toggle-all-btn" id="faqToggleAllBtn" aria-expanded="false">
 <span class="btn-text">Expand all</span>
 <span class="chevron" aria-hidden="true"></span>
@@ -1043,9 +1043,9 @@ Report suspected vulnerabilities privately via [GitHub Security Advisories](http
 <h2>Have a question not listed here?</h2>
 <p>Explore the documentation guides, open an issue on GitHub, or contact the maintainer directly.</p>
 <div class="faq-help-actions">
-<a href="/getting-started/index.html" class="primary">Getting Started Guide</a>
+<a href="/getting-started/" class="primary">Getting Started Guide</a>
 <a href="https://github.com/sebastienrousseau/nucleusflow/issues" class="secondary" target="_blank" rel="noopener">GitHub Issues</a>
-<a href="/contact/index.html" class="secondary">Contact Support</a>
+<a href="/contact/" class="secondary">Contact Support</a>
 </div>
 </div>
 </div>

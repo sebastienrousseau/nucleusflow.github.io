@@ -1,6 +1,6 @@
 {
   "background_color": "#ffffff",
-  "description": "Fast, flexible, and secure static site generator and content processing pipeline in Rust. Parse CommonMark + GFM, render cached Handlebars templates, and minify HTML5 in ~28 microseconds per page...",
+  "description": "Fast, secure static site generator and content pipeline in Rust: CommonMark + GFM, cached Handlebars templates and minified HTML5 in ~28 \u00b5s per page.",
   "display": "standalone",
   "name": "NucleusFlow",
   "orientation": "portrait-primary",

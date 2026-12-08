@@ -1,8 +1,8 @@
 ---
 name: "NucleusFlow"
 short_name: "nucleusflow"
-title: "NucleusFlow: Fast, Secure Rust Static Site Generator & Content Pipeline"
-description: "Fast, flexible, and secure static site generator and content processing pipeline in Rust. Parse CommonMark + GFM, render cached Handlebars templates, and minify HTML5 in ~28 microseconds per page with zero unsafe code."
+title: "NucleusFlow: Rust Static Site Generator & Content Pipeline"
+description: "Fast, secure static site generator and content pipeline in Rust: CommonMark + GFM, cached Handlebars templates and minified HTML5 in ~28 µs per page."
 keywords: "nucleusflow, rust static site generator, content processing pipeline, rust markdown parser, handlebars template engine, pulldown-cmark, noyalib, html minification, static site builder, rust cms pipeline"
 author: "Sebastien Rousseau"
 date: "2026-10-31"
@@ -12,6 +12,16 @@ permalink: "https://nucleusflow.com/"
 logo: "https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg"
 banner: "https://cloudcdn.pro/stocks/images/corporate-finance-1200.webp"
 banner_alt: "NucleusFlow - Fast, Secure Rust Static Site Generator & Content Pipeline"
+author_url: "https://sebastienrousseau.com/"
+copyright_year: "2026"
+licence_note: "Dual-licensed under Apache-2.0 or MIT."
+tagline: "Fast, flexible, and secure static site generator and content processing pipeline in Rust with zero unsafe code."
+license_url: "https://opensource.org/licenses/Apache-2.0"
+favicon_ico: "https://cloudcdn.pro/nucleusflow/v1/favicon.ico"
+touch_icon: "https://cloudcdn.pro/nucleusflow/v1/icons/192x192.png"
+img_origin: "https://cloudcdn.pro"
+form_origin: "https://formspree.io"
+og_locale: "en_GB"
 ---
 
 
@@ -22,8 +32,8 @@ banner_alt: "NucleusFlow - Fast, Secure Rust Static Site Generator & Content Pip
 <h1 id="hero-heading">Compile static pages in <em>microseconds.</em><br>Zero unsafe code. Zero telemetry.</h1>
 <p>An open-source, high-throughput static site generator and content processing pipeline engineered in pure memory-safe Rust. Converts CommonMark + GFM with YAML 1.2 frontmatter and cached Handlebars templates into validated, minified HTML5 in ~28.0 µs per page as both an embeddable crate and standalone CLI.</p>
 <div class="actions">
-<a class="primary" href="/getting-started/index.html">Install CLI &amp; Crate</a>
-<a href="/formats/index.html">Explore Supported Formats</a>
+<a class="primary" href="/getting-started/">Install CLI &amp; Crate</a>
+<a href="/formats/">Explore Supported Formats</a>
 </div>
 <ul class="hero-assurances">
 <li>#![forbid(unsafe_code)] Rust Core</li>
@@ -66,7 +76,7 @@ banner_alt: "NucleusFlow - Fast, Secure Rust Static Site Generator & Content Pip
 <p class="lilac-label">Composable Rust Architecture</p>
 <h2 id="workflows-heading">Embeddable Pipeline for Modern Engineering</h2>
 <p>Stop maintaining separate Markdown parsers for backend services and monolithic binaries for documentation portals. Share the exact same trait-driven Rust pipeline across your CLI builds, CI/CD jobs, and web microservices.</p>
-<a class="primary" href="/use-cases/index.html">View Production Workflows <span aria-hidden="true">↗</span></a>
+<a class="primary" href="/use-cases/">View Production Workflows <span aria-hidden="true">↗</span></a>
 </div>
 </div>
 </section>
@@ -141,7 +151,7 @@ banner_alt: "NucleusFlow - Fast, Secure Rust Static Site Generator & Content Pip
 <p class="lilac-label">High-Performance Pipeline</p>
 <h2 id="arch-heading">Deterministic Execution at Enterprise Scale</h2>
 <p>Engineered for documentation portals and backend services requiring bounded memory budgets, lock-free read concurrency, and zero unsafe blocks.</p>
-<a class="primary" href="/architecture/index.html">View Architecture Blueprint <span aria-hidden="true">↗</span></a>
+<a class="primary" href="/architecture/">View Architecture Blueprint <span aria-hidden="true">↗</span></a>
 </div>
 </div>
 </section>
@@ -153,8 +163,8 @@ banner_alt: "NucleusFlow - Fast, Secure Rust Static Site Generator & Content Pip
 <h2 id="quickstart-heading">Install via Cargo, Homebrew, or Nix in Seconds</h2>
 <p>Run as a standalone CLI binary to scaffold, build, and live-serve static sites, or add the crate to your Cargo.toml to embed the pipeline in Rust.</p>
 <div class="actions">
-<a class="primary" href="/getting-started/index.html">Full Documentation →</a>
-<a href="/api/index.html">API &amp; CLI Reference</a>
+<a class="primary" href="/getting-started/">Full Documentation →</a>
+<a href="/api/">API &amp; CLI Reference</a>
 </div>
 </div>
 <div class="terminal-box">
@@ -184,7 +194,7 @@ banner_alt: "NucleusFlow - Fast, Secure Rust Static Site Generator & Content Pip
 <h2 id="privacy-heading">Memory-safe Rust with strict input boundaries.</h2>
 <p>NucleusFlow enforces #![forbid(unsafe_code)] across every module (ADR-0001), rejects path traversal via property-tested sanitize_path (ADR-0003), sanitizes HTML against an explicit tag allowlist, and caps input budgets with zero outbound network calls.</p>
 </div>
-<a href="/security/index.html">Read Security Architecture <span aria-hidden="true">↓</span></a>
+<a href="/security/">Read Security Architecture <span aria-hidden="true">↓</span></a>
 </div>
 </section>
 
@@ -223,7 +233,7 @@ banner_alt: "NucleusFlow - Fast, Secure Rust Static Site Generator & Content Pip
 </div>
 <div>
 <p>Get started in minutes with the Rust library crate or CLI binary across Linux, macOS, and Windows.</p>
-<a class="primary" href="/getting-started/index.html">Install NucleusFlow</a>
+<a class="primary" href="/getting-started/">Install NucleusFlow</a>
 </div>
 </div>
 </section>

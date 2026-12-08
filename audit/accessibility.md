@@ -47,10 +47,10 @@ Reproduce: `python3 audit/contrast.py`
 ## HTML validation
 
 ```shell
-npx html-validate "docs/**/*.html"   # config: .htmlvalidate.json
+npx html-validate "public/**/*.html"   # config: .htmlvalidate.json
 ```
 
-Extends `html-validate:recommended` plus WCAG rules; the whole `docs/` tree
+Extends `html-validate:recommended` plus WCAG rules; the whole `public/` tree
 passes with zero errors.
 
 ## Privacy / best practices

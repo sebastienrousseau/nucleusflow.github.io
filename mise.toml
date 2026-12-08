@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2024-2026 Sebastien Rousseau
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+# The site builds with the latest ssg release (AGENTS.md 1.9). CI pins
+# the same version, with the release archive's SHA-256, in
+# .github/workflows/{ci,deploy-cloudflare,release}.yml.
+[tools]
+"cargo:ssg" = "0.0.77"
