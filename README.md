@@ -118,7 +118,7 @@ The `nucleusflow` suite provides end-to-end tooling for Rust content processing,
 
 | Area | Capability | Status |
 | :--- | :--- | :--- |
-| Static Generation | Rust SSG v0.0.77 + nucleusflow theme layouts | Active |
+| Static Generation | Rust SSG v0.0.77 + Pipeline theme layouts | Active |
 | Accessibility | 100% WCAG 2.2 Level AAA compliance (>= 7.0:1 contrast) | Verified |
 | Content Security | Strict Content-Security-Policy (CSP) with zero inline scripts | Enforced |
 | Integrity | SHA-384 Subresource Integrity (SRI) on all scripts and styles | Active |
@@ -174,7 +174,7 @@ Site configuration is governed by `config/ssg.json` and `ssg.toml`:
 }
 ```
 
-Template layouts reside in `_layouts/` with Markdown articles under `_posts/`. The layouts come from the `nucleusflow` theme in [ssg-themes](https://github.com/sebastienrousseau/ssg-themes.github.io) (`make theme-sync`). The compiled site in `public/` is served by Cloudflare Workers static assets (`wrangler.jsonc`); see [`docs/WEBSITE-RUNBOOK.md`](docs/WEBSITE-RUNBOOK.md).
+Template layouts reside in `_layouts/` with Markdown articles under `_posts/`. The layouts come from the `pipeline` theme in [ssg-themes](https://github.com/sebastienrousseau/ssg-themes.github.io) (`make theme-sync`). The compiled site in `public/` is served by Cloudflare Workers static assets (`wrangler.jsonc`); see [`docs/WEBSITE-RUNBOOK.md`](docs/WEBSITE-RUNBOOK.md).
 
 ---
 

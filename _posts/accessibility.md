@@ -29,6 +29,17 @@ theme_color: "#11355c"
 twitter_card: "summary_large_image"
 url: "https://nucleusflow.com/accessibility/"
 viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
+author_url: "https://sebastienrousseau.com/"
+copyright_year: "2026"
+licence_note: "Dual-licensed under Apache-2.0 or MIT."
+tagline: "Fast, flexible, and secure static site generator and content processing pipeline in Rust with zero unsafe code."
+license_url: "https://opensource.org/licenses/Apache-2.0"
+favicon_ico: "https://cloudcdn.pro/nucleusflow/v1/favicon.ico"
+touch_icon: "https://cloudcdn.pro/nucleusflow/v1/icons/192x192.png"
+img_origin: "https://cloudcdn.pro"
+form_origin: "https://formspree.io"
+og_locale: "en_GB"
+language: "en-GB"
 ---
 
 ## 1. Conformance Status

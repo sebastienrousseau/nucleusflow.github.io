@@ -39,6 +39,12 @@ squircle action buttons, responsive mobile drawer navigation, and accessible dar
 theme auto-detection with zero visual flash. Color tokens are audited against
 WCAG 2.2 Level AAA contrast ratios (at least 7.0:1 for text, 4.5:1 for headings).
 
+The layouts are the `pipeline` theme of
+[ssg-themes](https://github.com/sebastienrousseau/ssg-themes.github.io), kept
+byte-identical by `make theme-sync` and the CI "Layouts match the theme" job.
+The theme is anonymous: the site's name, logo, favicons, author, licence line
+and the CSP's image and form origins are front matter in every `_posts/` page.
+
 ## Security and privacy
 
 The site adheres to zero-telemetry and privacy-first principles:

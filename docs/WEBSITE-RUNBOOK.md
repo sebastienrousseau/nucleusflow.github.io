@@ -148,5 +148,5 @@ from another repository); `doc.nucleusflow.com` only redirects there.
 
 - 2026-12-08: moved from GitHub Pages to Cloudflare Workers static assets
   on feat/v0.0.2: ssg 0.0.77 pinned in mise and CI, layouts declared as
-  the `nucleusflow` ssg theme (pin pending its publication), output in
+  the `pipeline` ssg theme (pin pending its publication), output in
   `public/` only, the built copy in `docs/` removed.

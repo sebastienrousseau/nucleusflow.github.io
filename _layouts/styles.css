@@ -1,6 +1,5 @@
-/* SPDX-FileCopyrightText: 2024-2026 Sebastien Rousseau */
-/* SPDX-License-Identifier: Apache-2.0 OR MIT */
 @charset "UTF-8";
+/* SPDX-License-Identifier: MIT */
 
 :root {
   --cl-primary: light-dark(oklch(0.4 0.2 250), oklch(0.7 0.16 250));
@@ -591,8 +590,7 @@ body:not(:has(.visage-intro)) .lead { color:var(--vi-muted); }
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.875em;
   font-weight: 600;
-  white-space: nowrap;
-  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .style-visage .content-body table {
@@ -766,9 +764,6 @@ body:not(:has(.visage-intro)) .lead { color:var(--vi-muted); }
   box-shadow: 0 2px 8px color-mix(in srgb, var(--vi-accent) 40%, transparent);
 }
 
-:root[data-theme="dark"] .faq-pill.active {
-  color: #100d14;
-}
 
 .faq-pill .pill-count {
   display: inline-flex;
@@ -2152,3 +2147,51 @@ html { scroll-padding-block-start: 5.5rem; }
   :root:not([data-theme="light"]) .ssg-search-footer kbd { background: #2d2337; border-color: #4b5563; color: #f8f5fa; }
 }
 .made-with-ssg { color: inherit; }
+
+/* Gallery gates: AAA targets, contrast and reflow at 320px. */
+.page-grid header .breadcrumb .sep { color: var(--vi-muted); }
+.page-grid header .breadcrumb a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+.style-visage .content-body .btn,
+.style-visage .content-body button { min-height: 44px; }
+.terminal-box,
+.terminal-grid > * { min-width: 0; }
+.t-line,
+.terminal-box code { white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Code wraps so a block rarely scrolls; if one still does, main.js gives
+   it a tab stop so the scroll region is reachable by keyboard. */
+/* break-spaces, not pre-wrap: pre-wrap lets trailing spaces hang past the
+   block's edge. */
+.style-visage .content-body pre,
+.style-visage .content-body pre code { white-space: break-spaces; overflow-wrap: anywhere; }
+/* Highlighter scopes reuse layout class names (.section, .block, .group):
+   keep page-layout padding off them, or their boxes spill past the block. */
+.style-visage .content-body pre span { padding: 0; margin: 0; border: 0; }
+.style-visage .content-body pre:focus-visible { outline: 3px solid var(--vi-accent); outline-offset: 2px; }
+.t-line { min-width: 0; }
+:root .style-visage .content-body pre .comment { color: #c9bdd6; }
+:root .style-visage .content-body pre .string { color: #b6e3ff; }
+:root .style-visage .content-body pre .constant,
+:root .style-visage .content-body pre .support.type { color: #a9d6ff; }
+:root .style-visage .content-body pre .keyword,
+:root .style-visage .content-body pre .storage,
+:root .style-visage .content-body pre .invalid { color: #ffb4b2; }
+:root .style-visage .content-body pre .entity.name,
+:root .style-visage .content-body pre .support.function { color: #e4c9ff; }
+:root .style-visage .content-body pre .entity.name.tag { color: #8ef5a0; }
+:root .style-visage .content-body pre .variable,
+:root .style-visage .content-body pre .entity.other.attribute-name { color: #ffc982; }
+@media (max-width: 48rem) {
+  .terminal-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.faq-pill .pill-count { background: transparent; box-shadow: inset 0 0 0 1px currentColor; }
+.faq-pill.active { color: var(--vi-surface); }
+.style-visage .content-body .btn-primary { background: var(--vi-accent); border-color: var(--vi-accent); color: var(--vi-surface); }
+.style-visage .content-body .btn-primary:hover { background: var(--vi-accent-hover); border-color: var(--vi-accent-hover); color: var(--vi-surface); }
+:root .style-visage .content-body pre .tag { width: auto; padding: 0; background: none; font-size: inherit; font-weight: inherit; }
+/* The window bar is an inset shadow, not a pseudo-element: axe cannot
+   compute contrast through a positioned ::before with a background. */
+.style-visage .content-body pre::before { content: none; }
+.style-visage .content-body pre,
+.style-visage .content-body pre.highlight { box-shadow: inset 0 2rem 0 #1d1527, inset 0 calc(2rem + 1px) 0 #332442, 0 4px 20px rgb(0 0 0 / 25%); }
+:root[data-theme="dark"] .style-visage .content-body pre,
+:root[data-theme="dark"] .style-visage .content-body pre.highlight { box-shadow: inset 0 2rem 0 #171120, inset 0 calc(2rem + 1px) 0 #2b1f38, 0 4px 20px rgb(0 0 0 / 25%); }

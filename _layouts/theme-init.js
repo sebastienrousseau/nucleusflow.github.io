@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: MIT */
 (function () {
   var root = document.documentElement;
   root.classList.remove('no-js');

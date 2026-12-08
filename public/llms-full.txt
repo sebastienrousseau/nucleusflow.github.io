@@ -909,15 +909,15 @@ Report suspected vulnerabilities privately via [GitHub Security Advisories](http
 <input type="search" class="faq-search-input" id="faqSearchInput" placeholder="Filter questions by keyword (e.g. Handlebars, YAML, MSRV, Sanitization, CLI)..." aria-label="Search frequently asked questions" />
 </div>
 
-<div class="faq-filter-pills" role="tablist" aria-label="FAQ Categories">
-<button class="faq-pill active" data-filter="all" type="button">All Questions <span class="pill-count">8</span></button>
-<button class="faq-pill" data-filter="architecture" type="button">Architecture &amp; API <span class="pill-count">3</span></button>
-<button class="faq-pill" data-filter="formats" type="button">Formats &amp; Templates <span class="pill-count">3</span></button>
-<button class="faq-pill" data-filter="security" type="button">Security &amp; Licensing <span class="pill-count">2</span></button>
+<div class="faq-filter-pills" role="group" aria-label="FAQ Categories">
+<button class="faq-pill active" data-filter="all" type="button" aria-pressed="true">All Questions <span class="pill-count">8</span></button>
+<button class="faq-pill" data-filter="architecture" type="button" aria-pressed="false">Architecture &amp; API <span class="pill-count">3</span></button>
+<button class="faq-pill" data-filter="formats" type="button" aria-pressed="false">Formats &amp; Templates <span class="pill-count">3</span></button>
+<button class="faq-pill" data-filter="security" type="button" aria-pressed="false">Security &amp; Licensing <span class="pill-count">2</span></button>
 </div>
 
 <div class="faq-action-bar">
-<span class="faq-count-label" id="faqCountLabel">Showing 8 of 8 questions</span>
+<span class="faq-count-label" id="faqCountLabel" aria-live="polite">Showing 8 of 8 questions</span>
 <button type="button" class="faq-toggle-all-btn" id="faqToggleAllBtn" aria-expanded="false">
 <span class="btn-text">Expand all</span>
 <span class="chevron" aria-hidden="true"></span>

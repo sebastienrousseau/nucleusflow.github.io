@@ -78,7 +78,7 @@ jobs:
       - name: Build and verify
         run: make build verify
 
-  # The layouts come from the nucleusflow theme in ssg-themes.github.io.
+  # The layouts come from the pipeline theme in ssg-themes.github.io.
   # Check the theme out at a pinned commit and fail when the committed
   # _layouts/ differ from it, so a layout change made here without the
   # theme change (or the reverse) is caught in review. Bump THEME_SHA in
@@ -88,14 +88,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      # Pending: themes/nucleusflow is not yet published in
+      # Pending: themes/pipeline is not yet published in
       # ssg-themes.github.io; this placeholder is replaced by its commit.
-      THEME_SHA: "PENDING-nucleusflow-theme"
+      THEME_SHA: "PENDING-pipeline"
     steps:
       - name: Require a pinned theme commit
         run: |
           if ! printf '%s' "$THEME_SHA" | grep -Eq '^[0-9a-f]{40}$'; then
-            echo "::error::THEME_SHA is not a commit yet: publish themes/nucleusflow in ssg-themes.github.io and pin its SHA."
+            echo "::error::THEME_SHA is not a commit yet: publish themes/pipeline in ssg-themes.github.io and pin its SHA."
             exit 1
           fi
 
@@ -114,8 +114,8 @@ jobs:
 
       - name: Diff _layouts/ against the theme
         run: |
-          make theme-sync THEME_DIR=.theme/themes/nucleusflow
+          make theme-sync THEME_DIR=.theme/themes/pipeline
           if ! git diff --exit-code -- _layouts || [ -n "$(git status --porcelain -- _layouts)" ]; then
-            echo "::error::_layouts/ differs from themes/nucleusflow at ${THEME_SHA}. Change the theme in ssg-themes.github.io, run make theme-sync, and bump THEME_SHA."
+            echo "::error::_layouts/ differs from themes/pipeline at ${THEME_SHA}. Change the theme in ssg-themes.github.io, run make theme-sync, and bump THEME_SHA."
             exit 1
           fi

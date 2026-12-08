@@ -25,7 +25,7 @@ SECURITY_FIELDS = (
 )
 ENGINE_MARKERS = (
     ("applyTheme", "Theme Switcher"),
-    ("searchModal", "Search Engine"),
+    ("placeSearch", "Search slot placement"),
     ("navbarToggle", "Mobile Nav toggle"),
 )
 

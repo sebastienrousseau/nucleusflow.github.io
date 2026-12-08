@@ -14,19 +14,22 @@ help:
 	@echo "  make test       - Run automated regression tests"
 	@echo "  make verify     - Run full gate: lint, test, audit"
 	@echo "  make serve      - Serve compiled site locally from public/"
-	@echo "  make theme-sync THEME_DIR=<ssg-themes>/themes/nucleusflow - copy _layouts/ from the theme"
+	@echo "  make theme-sync THEME_DIR=<ssg-themes>/themes/pipeline - copy _layouts/ from the theme"
 	@echo "  make clean      - Remove build artifacts and temporary files"
 
 # public/ is what Cloudflare Workers static assets serve (wrangler.jsonc).
 # post-build.py writes the metadata files; prune-output.py then removes
 # what the Worker must not publish and moves the 404 page to 404.html.
+# `ssg audit` and check-seo.py then gate the final tree.
 build:
 	@rm -rf public
 	@ssg build --content _posts --template _layouts --output public
 	@python3 scripts/post-build.py
 	@python3 scripts/prune-output.py public
+	@ssg audit -f ssg.toml -o public --severity warn --fail-on warn
+	@python3 scripts/check-seo.py public https://nucleusflow.com
 
-# The layouts come from the nucleusflow theme in ssg-themes.github.io; CI
+# The layouts come from the pipeline theme in ssg-themes.github.io; CI
 # fails when _layouts/ differs from the theme at its pinned commit.
 theme-sync:
 	@test -d "$(THEME_DIR)/_layouts" || { echo "theme not found at $(THEME_DIR) (set THEME_DIR)"; exit 1; }

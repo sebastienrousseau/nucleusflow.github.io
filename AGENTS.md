@@ -6,7 +6,7 @@
   CI pins the same version with the release archive's SHA-256.
 - Never edit generated output in `public/` directly. Source of truth is
   `_posts/` for content and `_layouts/` for templates.
-- `_layouts/` comes from `themes/nucleusflow` in ssg-themes.github.io at
+- `_layouts/` comes from `themes/pipeline` in ssg-themes.github.io at
   the `THEME_SHA` in `.github/workflows/quality-gate.yml`: change the
   theme first, then `make theme-sync` and bump the pin.
 - `public/` is served by Cloudflare Workers static assets

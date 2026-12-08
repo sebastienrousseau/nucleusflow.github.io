@@ -12,7 +12,7 @@
       "date_modified": "",
       "date_published": "",
       "id": "https://nucleusflow.com/about/",
-      "language": "en_GB",
+      "language": "en-GB",
       "tags": [],
       "title": "About NucleusFlow: Engineering Principles & Governance",
       "url": "https://nucleusflow.com/about/"
@@ -27,7 +27,7 @@
       "date_modified": "",
       "date_published": "",
       "id": "https://nucleusflow.com/accessibility/",
-      "language": "en_GB",
+      "language": "en-GB",
       "tags": [],
       "title": "Accessibility Statement (WCAG 2.2 Level AAA) | NucleusFlow",
       "url": "https://nucleusflow.com/accessibility/"
@@ -42,7 +42,7 @@
       "date_modified": "",
       "date_published": "",
       "id": "https://nucleusflow.com/api/",
-      "language": "en_GB",
+      "language": "en-GB",
       "tags": [],
       "title": "API & CLI Reference: NucleusFlow Crate and CLI",
       "url": "https://nucleusflow.com/api/"
@@ -57,7 +57,7 @@
       "date_modified": "",
       "date_published": "",
       "id": "https://nucleusflow.com/architecture/",
-      "language": "en_GB",
+      "language": "en-GB",
       "tags": [],
       "title": "Pipeline Architecture: Three-Stage Trait Design",
       "url": "https://nucleusflow.com/architecture/"
@@ -72,7 +72,7 @@
       "date_modified": "",
       "date_published": "",
       "id": "https://nucleusflow.com/benchmarks/",
-      "language": "en_GB",
+      "language": "en-GB",
       "tags": [],
       "title": "Benchmarks: Sub-30 Microsecond Rust Content Pipeline",
       "url": "https://nucleusflow.com/benchmarks/"
@@ -87,7 +87,7 @@
       "date_modified": "",
       "date_published": "",
       "id": "https://nucleusflow.com/changelog/",
-      "language": "en_GB",
+      "language": "en-GB",
       "tags": [],
       "title": "Changelog: NucleusFlow Library & Documentation",
       "url": "https://nucleusflow.com/changelog/"
@@ -102,7 +102,7 @@
       "date_modified": "",
       "date_published": "",
       "id": "https://nucleusflow.com/contact/",
-      "language": "en_GB",
+      "language": "en-GB",
       "tags": [],
       "title": "Contact & Support: Discussions, Issues & Security",
       "url": "https://nucleusflow.com/contact/"
@@ -117,7 +117,7 @@
       "date_modified": "",
       "date_published": "",
       "id": "https://nucleusflow.com/contributing/",
-      "language": "en_GB",
+      "language": "en-GB",
       "tags": [],
       "title": "Contributing to NucleusFlow: Workflow & Quality Gates",
       "url": "https://nucleusflow.com/contributing/"
@@ -147,7 +147,7 @@
       "date_modified": "",
       "date_published": "",
       "id": "https://nucleusflow.com/formats/",
-      "language": "en_GB",
+      "language": "en-GB",
       "tags": [],
       "title": "Supported Formats: CommonMark, GFM, YAML & Handlebars",
       "url": "https://nucleusflow.com/formats/"
@@ -162,7 +162,7 @@
       "date_modified": "",
       "date_published": "",
       "id": "https://nucleusflow.com/getting-started/",
-      "language": "en_GB",
+      "language": "en-GB",
       "tags": [],
       "title": "Getting Started with NucleusFlow: CLI & Library",
       "url": "https://nucleusflow.com/getting-started/"
@@ -177,7 +177,7 @@
       "date_modified": "",
       "date_published": "",
       "id": "https://nucleusflow.com/made-with-ssg/",
-      "language": "en_GB",
+      "language": "en-GB",
       "tags": [],
       "title": "Made with SSG & Skeletonic CSS | NucleusFlow Documentation",
       "url": "https://nucleusflow.com/made-with-ssg/"
@@ -192,7 +192,7 @@
       "date_modified": "",
       "date_published": "",
       "id": "https://nucleusflow.com/offline/",
-      "language": "en_GB",
+      "language": "en-GB",
       "tags": [],
       "title": "Offline Mode | NucleusFlow Documentation",
       "url": "https://nucleusflow.com/offline/"
@@ -207,7 +207,7 @@
       "date_modified": "",
       "date_published": "",
       "id": "https://nucleusflow.com/privacy/",
-      "language": "en_GB",
+      "language": "en-GB",
       "tags": [],
       "title": "Privacy Policy: Zero Telemetry & Zero Cookies | NucleusFlow",
       "url": "https://nucleusflow.com/privacy/"
@@ -222,7 +222,7 @@
       "date_modified": "",
       "date_published": "",
       "id": "https://nucleusflow.com/security/",
-      "language": "en_GB",
+      "language": "en-GB",
       "tags": [],
       "title": "Security & Memory Safety: Zero Unsafe Rust & XSS Defense",
       "url": "https://nucleusflow.com/security/"
@@ -237,7 +237,7 @@
       "date_modified": "",
       "date_published": "",
       "id": "https://nucleusflow.com/terms/",
-      "language": "en_GB",
+      "language": "en-GB",
       "tags": [],
       "title": "Terms of Use & Open-Source Licensing | NucleusFlow",
       "url": "https://nucleusflow.com/terms/"
@@ -252,7 +252,7 @@
       "date_modified": "",
       "date_published": "",
       "id": "https://nucleusflow.com/thanks/",
-      "language": "en_GB",
+      "language": "en-GB",
       "tags": [],
       "title": "Acknowledgements & Open-Source Credits | NucleusFlow",
       "url": "https://nucleusflow.com/thanks/"
@@ -267,7 +267,7 @@
       "date_modified": "",
       "date_published": "",
       "id": "https://nucleusflow.com/use-cases/",
-      "language": "en_GB",
+      "language": "en-GB",
       "tags": [],
       "title": "Use Cases: Documentation, Embedded Pipelines & CI/CD",
       "url": "https://nucleusflow.com/use-cases/"
