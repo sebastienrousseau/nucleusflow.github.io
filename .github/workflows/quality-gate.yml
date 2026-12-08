@@ -88,9 +88,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      # Pending: themes/pipeline is not yet published in
-      # ssg-themes.github.io; this placeholder is replaced by its commit.
-      THEME_SHA: "PENDING-pipeline"
+      THEME_SHA: "1d1ee165856e380a75e92c03bd0d2a9c06ade868"
     steps:
       - name: Require a pinned theme commit
         run: |
