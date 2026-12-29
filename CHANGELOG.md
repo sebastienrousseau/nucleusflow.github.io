@@ -11,6 +11,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- The Cloudflare Workers say what they are: `nucleusflow` is now `nucleusflow-site` and
+  `nucleusflow-preview` is now `nucleusflow-site-preview`. The route and the site are
+  unchanged.
 - Bumped the `python-test` dependency group in `requirements/` (`hypothesis` 6.170.15, then 6.170.28 from #10).
 - Bumped the GitHub Actions group from #11 (`actions/setup-node` 7.2.0, `github/codeql-action` 4.39.5, `ossf/scorecard-action` 2.6.0).
 - Hosting moved from GitHub Pages to Cloudflare Workers static assets (`wrangler.jsonc`, `worker/notFound.js`, `.github/workflows/deploy-cloudflare.yml`): a workers.dev preview on `feat/**` pushes and production on `main`; the missing-page response is the site's 404 page with status 404. The GitHub Pages deploy job is removed.
