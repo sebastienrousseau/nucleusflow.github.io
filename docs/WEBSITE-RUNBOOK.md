@@ -15,6 +15,9 @@ from another repository); `doc.nucleusflow.com` only redirects there.
 
 ## 1. Hosting and deploy
 
+- [x] Workers named by product and type
+  (2026-12-29: `nucleusflow` is now `nucleusflow-site` and `nucleusflow-preview` is now
+  `nucleusflow-site-preview`; earlier entries use the old names.)
 - [x] wrangler config: preview and env.production, route nucleusflow.com/*
   (`wrangler.jsonc`: `nucleusflow-preview` on workers.dev, `env.production`
   `nucleusflow` with route `nucleusflow.com/*`, zone_name
