@@ -37,7 +37,7 @@ Zola is a monolithic Rust CLI binary using Tera templates and TOML (`+++`) front
 | :--- | :--- | :--- |
 | **Frontmatter Delimiter** | `+++` (TOML) or `---` (YAML) | `---` (YAML 1.2 via `noyalib`) |
 | **Template Engine** | Tera (`.html`) | Handlebars (`.hbs`) |
-| **Unescaped HTML Body** | `{{ page.content | safe }}` | `{{{content}}}` |
+| **Unescaped HTML Body** | `{{ page.content \| safe }}` | `{{{content}}}` |
 | **HTMLSanitization** | External / manual | Built-in allowlist (`ALLOWED_HTML_TAGS`) & XSS blocker |
 | **HTML5 Minification** | Optional flag | Built-in `minify-html` (~8.1 µs per page) |
 
@@ -63,6 +63,6 @@ nucleusflow serve --port 3000 --watch --dir public
 
 ## 3. Documentation Portal Standards (`nucleusflow.github.io`)
 
-* **Canonical Theme (`Visage`)**: All layouts in `_layouts/` inherit from `_layouts/base.html`, `_layouts/header.html`, and `_layouts/footer.html` using `{{#extends "base"}}` and `{{!content}}`.
-* **Header Search Slot**: Top navigation embeds `<span data-ssg-search></span>` inside `#navMenu`, which `ssg 0.0.77` populates at build time with `#ssg-search-btn`.
+* **Theme (`opensource`)**: All layouts in `_layouts/` are a copy of the ssg-themes `opensource` theme and inherit from `_layouts/base.html`, `_layouts/header.html`, and `_layouts/footer.html` using `{{#extends "base"}}` and `{{!content}}`.
+* **Header Search Slot**: Top navigation embeds `<span data-ssg-search></span>` beside `#navMenu`, which `ssg 0.0.77` populates at build time with `#ssg-search-btn`.
 * **Verification Gate**: Run `make verify` to execute SPDX header checks, frontmatter validation, WCAG 2.2 AAA contrast verification, property tests, and `ssg audit`.

@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+version = 1
+
+# A byte-for-byte copy of the ssg-themes opensource theme (make theme-sync),
+# so its licence is recorded here and not in each file.
+[[annotations]]
+path = "_layouts/**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Sebastien Rousseau"
+SPDX-License-Identifier = "MIT"

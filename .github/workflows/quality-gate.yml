@@ -28,9 +28,20 @@ jobs:
         with:
           node-version: "24"
 
-      - name: Install Audit Tooling
+      - name: Lighthouse on five pages (scores and paint times)
+        run: npx --yes @lhci/cli@0.18.0 autorun
+
+      - name: WCAG 2.2 AAA on every page in the sitemap
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: "true"
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
         run: |
-          npm install -g pa11y-ci @lhci/cli
+          python3 -m http.server 8000 --bind 127.0.0.1 --directory public >/dev/null 2>&1 &
+          curl -q -fsS --retry 10 --retry-connrefused -o /dev/null http://127.0.0.1:8000/
+          npx --yes pa11y-ci@5.0.0 --config .pa11yci \
+            --sitemap http://127.0.0.1:8000/sitemap.xml \
+            --sitemap-find https://nucleusflow.com \
+            --sitemap-replace http://127.0.0.1:8000
 
       - name: Verify SSG Manifest Conformance
         run: |
@@ -78,7 +89,7 @@ jobs:
       - name: Build and verify
         run: make build verify
 
-  # The layouts come from the pipeline theme in ssg-themes.github.io.
+  # The layouts come from the opensource theme in ssg-themes.github.io.
   # Check the theme out at a pinned commit and fail when the committed
   # _layouts/ differ from it, so a layout change made here without the
   # theme change (or the reverse) is caught in review. Bump THEME_SHA in
@@ -88,12 +99,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      THEME_SHA: "1d1ee165856e380a75e92c03bd0d2a9c06ade868"
+      THEME_SHA: "d485e31cc6c527218a1ae1ac918d289df395d544"
     steps:
       - name: Require a pinned theme commit
         run: |
           if ! printf '%s' "$THEME_SHA" | grep -Eq '^[0-9a-f]{40}$'; then
-            echo "::error::THEME_SHA is not a commit yet: publish themes/pipeline in ssg-themes.github.io and pin its SHA."
+            echo "::error::THEME_SHA is not a commit yet: publish themes/opensource in ssg-themes.github.io and pin its SHA."
             exit 1
           fi
 
@@ -112,8 +123,8 @@ jobs:
 
       - name: Diff _layouts/ against the theme
         run: |
-          make theme-sync THEME_DIR=.theme/themes/pipeline
+          make theme-sync THEME_DIR=.theme/themes/opensource
           if ! git diff --exit-code -- _layouts || [ -n "$(git status --porcelain -- _layouts)" ]; then
-            echo "::error::_layouts/ differs from themes/pipeline at ${THEME_SHA}. Change the theme in ssg-themes.github.io, run make theme-sync, and bump THEME_SHA."
+            echo "::error::_layouts/ differs from themes/opensource at ${THEME_SHA}. Change the theme in ssg-themes.github.io, run make theme-sync, and bump THEME_SHA."
             exit 1
           fi

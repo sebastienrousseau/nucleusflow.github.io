@@ -30,215 +30,20 @@
 
 ---
 
-<section class="visage-intro" aria-labelledby="hero-heading">
-<div class="wrap">
-<p class="lilac-label">Rust Content Processing · Open Source</p>
-<h1 id="hero-heading">Compile static pages in <em>microseconds.</em><br>Zero unsafe code. Zero telemetry.</h1>
-<p>An open-source, high-throughput static site generator and content processing pipeline engineered in pure memory-safe Rust. Converts CommonMark + GFM with YAML 1.2 frontmatter and cached Handlebars templates into validated, minified HTML5 in ~28.0 µs per page as both an embeddable crate and standalone CLI.</p>
-<div class="actions">
-<a class="primary" href="/getting-started/">Install CLI &amp; Crate</a>
-<a href="/formats/">Explore Supported Formats</a>
-</div>
-<ul class="hero-assurances">
-<li>#![forbid(unsafe_code)] Rust Core</li>
-<li>~28.0 µs Single-Page Pipeline</li>
-<li>Library Crate + Standalone CLI</li>
-</ul>
-</div>
-</section>
+## From Markdown source to minified HTML5
 
-<section class="trust-strip" aria-label="Platform guarantees">
-<div class="wrap">
-<ul>
-<li>
-<b>~28.0 µs / Page</b>
-<span>End-to-end read, Markdown parse, Handlebars render, HTML5 minification, and write.</span>
-</li>
-<li>
-<b>~4.2 µs Markdown + YAML</b>
-<span>CommonMark + GFM tables/footnotes (`pulldown-cmark`) and YAML 1.2 frontmatter (`noyalib`).</span>
-</li>
-<li>
-<b>~12.5 µs Template Render</b>
-<span>Thread-safe `parking_lot::RwLock` compiled Handlebars template cache with partials and helpers.</span>
-</li>
-<li>
-<b>Zero Unsafe Code</b>
-<span>Crate-wide `#![forbid(unsafe_code)]`, HTML allowlist sanitization, and path traversal rejection.</span>
-</li>
-</ul>
-</div>
-</section>
+1. **Extract**: check the 10 MB content limit and the file path, then parse YAML 1.2 frontmatter (noyalib 0.0.58) into Schema.org JSON-LD metadata.
+2. **Parse**: turn CommonMark and GFM into sanitized HTML with a table of contents (pulldown-cmark 0.13.5, about 4.2 µs).
+3. **Render**: evaluate the compiled layouts, partials and helpers from the template cache (handlebars 6.2, about 12.5 µs).
+4. **Minify**: check tag balance, inject escaped meta tags and collapse whitespace in HTML, CSS and JS (minify-html 0.18.1, about 8.1 µs).
 
-<section class="analysis-stage" id="workflows" aria-labelledby="workflows-heading">
-<div class="wrap image-shell">
-<picture>
-<source media="(max-width: 40rem)" srcset="https://cloudcdn.pro/stocks/images/getty-images-LaU3HadwEeE-unsplash-320.webp 320w, https://cloudcdn.pro/stocks/images/getty-images-LaU3HadwEeE-unsplash-640.webp 640w, https://cloudcdn.pro/stocks/images/getty-images-LaU3HadwEeE-unsplash-1200.webp 1200w" sizes="100vw">
-<img src="https://cloudcdn.pro/stocks/images/getty-images-LaU3HadwEeE-unsplash-1200.webp" srcset="https://cloudcdn.pro/stocks/images/getty-images-LaU3HadwEeE-unsplash-640.webp 640w, https://cloudcdn.pro/stocks/images/getty-images-LaU3HadwEeE-unsplash-1200.webp 1200w, https://cloudcdn.pro/stocks/images/getty-images-LaU3HadwEeE-unsplash-1920.webp 1920w" sizes="(max-width: 40rem) 100vw, 80rem" width="1200" height="675" alt="High-throughput Rust content pipeline and static site compilation dashboard" loading="lazy" decoding="async">
-</picture>
-<div class="consultation-card">
-<p class="lilac-label">Composable Rust Architecture</p>
-<h2 id="workflows-heading">Embeddable Pipeline for Modern Engineering</h2>
-<p>Stop maintaining separate Markdown parsers for backend services and monolithic binaries for documentation portals. Share the exact same trait-driven Rust pipeline across your CLI builds, CI/CD jobs, and web microservices.</p>
-<a class="primary" href="/use-cases/">View Production Workflows <span aria-hidden="true">↗</span></a>
-</div>
-</div>
-</section>
-
-<section class="visage-features" id="features" aria-labelledby="features-heading">
-<div class="wrap">
-<header class="section-heading">
-<p class="lilac-label">Engine Architecture</p>
-<h2 id="features-heading">Engineered for deterministic safety.</h2>
-<p>Three-stage trait pipeline combining memory-safe Rust execution, bounded DoS budgets, and dual Apache-2.0 or MIT licensing.</p>
-</header>
-<div class="three-cells">
-<article>
-<span>01</span>
-<h3>ContentProcessor (Stage 1)</h3>
-<p>Extracts YAML 1.2 frontmatter via noyalib, parses CommonMark + GFM tables, footnotes, and strikethrough via pulldown-cmark, generates semantic TOC navigation, and enforces an explicit HTML tag allowlist.</p>
-</article>
-<article>
-<span>02</span>
-<h3>HandlebarsRenderer (Stage 2)</h3>
-<p>Compiles and caches .hbs templates in a thread-safe parking_lot::RwLock registry. Supports nested partials, custom TemplateHelper implementations, balanced-brace checks, and strict variable validation.</p>
-</article>
-<article>
-<span>03</span>
-<h3>HtmlGenerator (Stage 3)</h3>
-<p>Verifies HTML5 structural tag balance across void and optional-close elements, injects escaped meta tags into head, minifies HTML/CSS/JS in ~8.1 µs via minify-html, and manages static asset caching.</p>
-</article>
-</div>
-</div>
-</section>
-
-<section class="visage-process" id="process" aria-labelledby="process-heading">
-<div class="wrap">
-<p class="lilac-label">The Processing Pipeline</p>
-<h2 id="process-heading">From Markdown source to minified HTML5.</h2>
-<div class="process-grid">
-<article>
-<b>1</b>
-<h3>Extract</h3>
-<p>Validate 10 MB content budgets, sanitize file paths, and parse YAML 1.2 frontmatter into Schema.org JSON-LD metadata.</p>
-<small>noyalib 0.0.58 frontmatter engine</small>
-</article>
-<article>
-<b>2</b>
-<h3>Parse</h3>
-<p>Transform CommonMark + GFM tables, footnotes, and strikethrough into sanitized HTML with automated Table of Contents.</p>
-<small>~4.2 µs pulldown-cmark 0.13.5</small>
-</article>
-<article>
-<b>3</b>
-<h3>Render</h3>
-<p>Evaluate compiled .hbs Handlebars layouts, partials, and custom helpers from the concurrent RwLock cache.</p>
-<small>~12.5 µs handlebars 6.2 render</small>
-</article>
-<article>
-<b>4</b>
-<h3>Minify</h3>
-<p>Verify HTML5 tag balance, inject escaped meta tags, and collapse HTML, inline CSS, and JS whitespace.</p>
-<small>~8.1 µs minify-html 0.18.1</small>
-</article>
-</div>
-</div>
-</section>
-
-<section class="analysis-stage" id="architecture-preview" aria-labelledby="arch-heading">
-<div class="wrap image-shell">
-<picture>
-<source media="(max-width: 40rem)" srcset="https://cloudcdn.pro/stocks/images/vadim-sherbakov-xS_RzdD5CFE-320.webp 320w, https://cloudcdn.pro/stocks/images/vadim-sherbakov-xS_RzdD5CFE-640.webp 640w, https://cloudcdn.pro/stocks/images/vadim-sherbakov-xS_RzdD5CFE-1200.webp 1200w" sizes="100vw">
-<img src="https://cloudcdn.pro/stocks/images/vadim-sherbakov-xS_RzdD5CFE-1200.webp" srcset="https://cloudcdn.pro/stocks/images/vadim-sherbakov-xS_RzdD5CFE-640.webp 640w, https://cloudcdn.pro/stocks/images/vadim-sherbakov-xS_RzdD5CFE-1200.webp 1200w, https://cloudcdn.pro/stocks/images/vadim-sherbakov-xS_RzdD5CFE-1920.webp 1920w" sizes="(max-width: 40rem) 100vw, 80rem" width="1200" height="675" alt="London architectural skyline at night representing high-assurance Rust infrastructure" loading="lazy" decoding="async">
-</picture>
-<div class="consultation-card">
-<p class="lilac-label">High-Performance Pipeline</p>
-<h2 id="arch-heading">Deterministic Execution at Enterprise Scale</h2>
-<p>Engineered for documentation portals and backend services requiring bounded memory budgets, lock-free read concurrency, and zero unsafe blocks.</p>
-<a class="primary" href="/architecture/">View Architecture Blueprint <span aria-hidden="true">↗</span></a>
-</div>
-</div>
-</section>
-
-<section class="terminal-stage" aria-labelledby="quickstart-heading">
-<div class="wrap terminal-grid">
-<div>
-<p class="lilac-label">Developer Quickstart</p>
-<h2 id="quickstart-heading">Install via Cargo, Homebrew, or Nix in Seconds</h2>
-<p>Run as a standalone CLI binary to scaffold, build, and live-serve static sites, or add the crate to your Cargo.toml to embed the pipeline in Rust.</p>
-<div class="actions">
-<a class="primary" href="/getting-started/">Full Documentation →</a>
-<a href="/api/">API &amp; CLI Reference</a>
-</div>
-</div>
-<div class="terminal-box">
-<div class="terminal-bar">
-<span class="terminal-dot dot-red"></span>
-<span class="terminal-dot dot-yellow"></span>
-<span class="terminal-dot dot-green"></span>
-<span class="terminal-title">bash - nucleusflow</span>
-</div>
-<div class="terminal-body">
-<div class="t-line"><span class="t-comment">&#35; 1. Install standalone CLI and Rust crate (v0.0.11)</span></div>
-<div class="t-line"><span class="t-prompt">$</span>cargo install nucleusflow --locked</div>
-<div class="t-line"><span class="t-prompt">$</span>nucleusflow new docs-portal --template docs</div>
-<div class="t-line"><span class="t-comment">&#35; 2. Compile CommonMark + Handlebars with HTML5 minification</span></div>
-<div class="t-line"><span class="t-prompt">$</span>nucleusflow build --content-dir content --output-dir public --minify</div>
-<div class="t-line"><span class="t-comment">&#35; 3. Deterministic pipeline output (~28.0 µs / page)</span></div>
-<div class="t-line">{ <span class="t-key">&quot;status&quot;</span>: <span class="t-val">&quot;COMPLETED&quot;</span>, <span class="t-key">&quot;latency_us&quot;</span>: <span class="t-val">28.0</span>, <span class="t-key">&quot;unsafe_blocks&quot;</span>: <span class="t-val">0</span> }</div>
-</div>
-</div>
-</div>
-</section>
-
-<section class="privacy-panel" aria-labelledby="privacy-heading">
-<div class="wrap privacy-grid">
-<p class="lilac-label">Defense-in-Depth Security</p>
-<div>
-<h2 id="privacy-heading">Memory-safe Rust with strict input boundaries.</h2>
-<p>NucleusFlow enforces #![forbid(unsafe_code)] across every module (ADR-0001), rejects path traversal via property-tested sanitize_path (ADR-0003), sanitizes HTML against an explicit tag allowlist, and caps input budgets with zero outbound network calls.</p>
-</div>
-<a href="/security/">Read Security Architecture <span aria-hidden="true">↓</span></a>
-</div>
-</section>
-
-<section class="visage-faq" id="faq" aria-labelledby="faq-heading">
-<div class="wrap faq-layout">
-<header>
-<p class="lilac-label">Clear Answers</p>
-<h2 id="faq-heading">Frequently Asked Questions</h2>
-</header>
-<div>
-<details>
-<summary>Can I use NucleusFlow as a Rust library as well as a CLI binary?</summary>
-<p>Yes. Unlike monolithic static site binaries such as Hugo or Zola, NucleusFlow is published on Crates.io as both a library crate (nucleusflow) and a standalone CLI binary. You can embed ContentProcessor, HandlebarsRenderer, HtmlGenerator, or the NucleusFlow orchestrator directly inside your Rust services.</p>
-</details>
-<details>
-<summary>Which Markdown, frontmatter, and template formats are supported?</summary>
-<p>NucleusFlow parses CommonMark plus GitHub Flavored Markdown (tables, footnotes, strikethrough) via pulldown-cmark 0.13.5, extracts YAML 1.2 frontmatter via noyalib 0.0.58, compiles Handlebars (.hbs) templates via handlebars 6.2, and minifies HTML5 via minify-html 0.18.1.</p>
-</details>
-<details>
-<summary>What is the Minimum Supported Rust Version (MSRV)?</summary>
-<p>NucleusFlow requires Rust 1.89.0 or newer (2021 Edition). This floor is enforced at compile time via Cargo.toml and build.rs and verified in CI.</p>
-</details>
-<details>
-<summary>Is NucleusFlow open source and available for commercial use?</summary>
-<p>Yes. NucleusFlow is dual-licensed under the Apache-2.0 and MIT open-source licenses, allowing commercial and open-source embedding without copyleft restrictions.</p>
-</details>
-</div>
-</div>
-</section>
-
-<section class="visage-closing" aria-labelledby="visage-close">
-<div class="wrap">
-<div>
-<p class="lilac-label">Developer Quickstart</p>
-<h2 id="visage-close">Content pipelines are core infrastructure.<br><em>Yours should be memory-safe and instant.</em></h2>
-</div>
-<div>
-<p>Get started in minutes with the Rust library crate or CLI binary across Linux, macOS, and Windows.</p>
-<a class="primary" href="/getting-started/">Install NucleusFlow</a>
-</div>
+<section class="faq" aria-labelledby="faq-heading">
+<h2 id="faq-heading" class="faq-title">Questions</h2>
+<div class="faq-list">
+<details class="faq-item"><summary>Can I use NucleusFlow as a Rust library as well as a CLI binary?</summary><div class="faq-answer"><p>Yes. Unlike monolithic static site binaries such as Hugo or Zola, NucleusFlow is published on Crates.io as both a library crate (nucleusflow) and a standalone CLI binary. You can embed ContentProcessor, HandlebarsRenderer, HtmlGenerator, or the NucleusFlow orchestrator directly inside your Rust services.</p></div></details>
+<details class="faq-item"><summary>Which Markdown, frontmatter, and template formats are supported?</summary><div class="faq-answer"><p>NucleusFlow parses CommonMark plus GitHub Flavored Markdown (tables, footnotes, strikethrough) via pulldown-cmark 0.13.5, extracts YAML 1.2 frontmatter via noyalib 0.0.58, compiles Handlebars (.hbs) templates via handlebars 6.2, and minifies HTML5 via minify-html 0.18.1.</p></div></details>
+<details class="faq-item"><summary>What is the Minimum Supported Rust Version (MSRV)?</summary><div class="faq-answer"><p>NucleusFlow requires Rust 1.89.0 or newer (2021 Edition). This floor is enforced at compile time via Cargo.toml and build.rs and verified in CI.</p></div></details>
+<details class="faq-item"><summary>Is NucleusFlow open source and available for commercial use?</summary><div class="faq-answer"><p>Yes. NucleusFlow is dual-licensed under the Apache-2.0 and MIT open-source licenses, allowing commercial and open-source embedding without copyleft restrictions.</p></div></details>
 </div>
 </section>
 
@@ -669,39 +474,10 @@ nucleusflow [SUBCOMMAND] [OPTIONS]
 
 NucleusFlow decouples static site generation into three composable stages coordinated by `NucleusFlow`:
 
-```text
-+-------------------------------------------------------------------------+
-|                        Configuration & CLI Layer                        |
-|   ConfigBuilder (nucleusflow.toml + NUCLEUSFLOW_* env) / clap 4.5 CLI   |
-+------------------------------------+------------------------------------+
-                                     |
-                                     v
-+-------------------------------------------------------------------------+
-|                    Stage 1: ContentProcessor (Processor)                |
-|  1. Enforce 10 MB input cap & path traversal sanitization               |
-|  2. Extract YAML 1.2 frontmatter (noyalib 0.0.58)                       |
-|  3. Parse CommonMark + GFM tables/footnotes (pulldown-cmark 0.13.5)     |
-|  4. Synthesize <nav class="toc"> & Schema.org JSON-LD metadata          |
-|  5. Enforce ALLOWED_HTML_TAGS & block XSS attribute/URI patterns        |
-+------------------------------------+------------------------------------+
-                                     |
-                                     v
-+-------------------------------------------------------------------------+
-|                 Stage 2: HandlebarsRenderer (TemplateRenderer)          |
-|  1. Validate balanced braces & strict-mode context variables            |
-|  2. Read compiled .hbs templates from Arc<parking_lot::RwLock<...>>     |
-|  3. Evaluate partials and custom TemplateHelper implementations         |
-+------------------------------------+------------------------------------+
-                                     |
-                                     v
-+-------------------------------------------------------------------------+
-|                     Stage 3: HtmlGenerator (Generator)                  |
-|  1. Verify HTML5 structural tag balance (void & optional-close aware)   |
-|  2. Inject HTML-escaped <meta> tags into <head>                         |
-|  3. Minify HTML/CSS/JS (minify-html 0.18.1) or pretty-print             |
-|  4. Copy cached static assets & write output files (0o644 permissions)  |
-+-------------------------------------------------------------------------+
-```
+1. **Configuration and CLI**: `ConfigBuilder` merges `nucleusflow.toml` with `NUCLEUSFLOW_*` environment variables; `clap` 4.5 parses the command line.
+2. **Stage 1**: `ContentProcessor` (`Processor`): Enforces the 10 MB input cap and path traversal checks, extracts YAML 1.2 frontmatter (`noyalib` 0.0.58), parses CommonMark + GFM tables and footnotes (`pulldown-cmark` 0.13.5), builds `<nav class="toc">` and Schema.org JSON-LD metadata, enforces `ALLOWED_HTML_TAGS` and blocks XSS attribute and URI patterns.
+3. **Stage 2**: `HandlebarsRenderer` (`TemplateRenderer`): Validates balanced braces and strict-mode context variables, reads compiled `.hbs` templates from `Arc<parking_lot::RwLock<...>>`, evaluates partials and custom `TemplateHelper` implementations.
+4. **Stage 3**: `HtmlGenerator` (`Generator`): Verifies HTML5 tag balance (void and optional-close aware), injects HTML-escaped `<meta>` tags into `<head>`, minifies HTML, CSS and JS (`minify-html` 0.18.1) or pretty-prints, copies cached static assets and writes output files (`0o644` permissions).
 
 ---
 
@@ -903,153 +679,35 @@ Report suspected vulnerabilities privately via [GitHub Security Advisories](http
 
 ---
 
-<div class="faq-container">
-<div class="faq-search-box">
-<span class="faq-search-icon" aria-hidden="true"></span>
-<input type="search" class="faq-search-input" id="faqSearchInput" placeholder="Filter questions by keyword (e.g. Handlebars, YAML, MSRV, Sanitization, CLI)..." aria-label="Search frequently asked questions" />
+<section class="faq" aria-labelledby="architecture-questions">
+<h2 id="architecture-questions" class="faq-title">Architecture and API</h2>
+<div class="faq-list">
+<details class="faq-item"><summary>Can I use NucleusFlow as a Rust library inside my own application, or is it only a CLI?</summary><div class="faq-answer"><p>Both. Unlike monolithic static site binaries such as Hugo or Zola, NucleusFlow is published on Crates.io as both a library crate (<code>nucleusflow</code>) and a CLI binary. You can import <code>ContentProcessor</code>, <code>HandlebarsRenderer</code>, <code>HtmlGenerator</code>, or the top-level <code>NucleusFlow</code> orchestrator directly into your Rust services.</p></div></details>
+<details class="faq-item"><summary>What is the Minimum Supported Rust Version (MSRV)?</summary><div class="faq-answer"><p>NucleusFlow requires <strong>Rust 1.89.0</strong> or newer (2021 Edition). This floor is verified in CI and enforced at build time by <code>Cargo.toml</code> and <code>build.rs</code>.</p></div></details>
+<details class="faq-item"><summary>Is NucleusFlow thread-safe for concurrent rendering?</summary><div class="faq-answer"><p>Yes. Every core stage implements <code>Send + Sync</code> and the blanket <code>Shareable</code> trait (<code>.into_shared()</code>), wrapping instances in <code>Arc&lt;parking_lot::RwLock&lt;Self&gt;&gt;</code> so compiled Handlebars templates and assets can be shared safely across worker threads.</p></div></details>
 </div>
+</section>
 
-<div class="faq-filter-pills" role="group" aria-label="FAQ Categories">
-<button class="faq-pill active" data-filter="all" type="button" aria-pressed="true">All Questions <span class="pill-count">8</span></button>
-<button class="faq-pill" data-filter="architecture" type="button" aria-pressed="false">Architecture &amp; API <span class="pill-count">3</span></button>
-<button class="faq-pill" data-filter="formats" type="button" aria-pressed="false">Formats &amp; Templates <span class="pill-count">3</span></button>
-<button class="faq-pill" data-filter="security" type="button" aria-pressed="false">Security &amp; Licensing <span class="pill-count">2</span></button>
+<section class="faq" aria-labelledby="formats-questions">
+<h2 id="formats-questions" class="faq-title">Formats and templates</h2>
+<div class="faq-list">
+<details class="faq-item"><summary>Which Markdown extensions and frontmatter formats are supported?</summary><div class="faq-answer"><p><code>MarkdownProcessor</code> parses CommonMark plus GitHub Flavored Markdown (GFM tables, footnotes, and strikethrough) via <code>pulldown-cmark</code> 0.13.5, and extracts <code>---</code> fenced YAML 1.2 frontmatter via <code>noyalib</code> 0.0.58.</p></div></details>
+<details class="faq-item"><summary>Why does NucleusFlow use Handlebars (.hbs) templates?</summary><div class="faq-answer"><p>Handlebars enforces logic-less templates with clear separation between presentation layouts and Rust business logic, while supporting partials, custom <code>TemplateHelper</code> functions, and strict variable checking via the battle-tested <code>handlebars</code> 6.2 crate.</p></div></details>
+<details class="faq-item"><summary>Does NucleusFlow validate and minify HTML5 output automatically?</summary><div class="faq-answer"><p>Yes. <code>HtmlGenerator</code> verifies structural HTML5 tag balance (accounting for void elements like <code>img</code> and <code>meta</code> as well as optional-closing elements like <code>p</code> and <code>li</code>) and minifies HTML, inline CSS, and inline JS in <code>~8.1 µs</code> using <code>minify-html</code> 0.18.1.</p></div></details>
 </div>
+</section>
 
-<div class="faq-action-bar">
-<span class="faq-count-label" id="faqCountLabel" aria-live="polite">Showing 8 of 8 questions</span>
-<button type="button" class="faq-toggle-all-btn" id="faqToggleAllBtn" aria-expanded="false">
-<span class="btn-text">Expand all</span>
-<span class="chevron" aria-hidden="true"></span>
-</button>
+<section class="faq" aria-labelledby="security-questions">
+<h2 id="security-questions" class="faq-title">Security and licensing</h2>
+<div class="faq-list">
+<details class="faq-item"><summary>Does NucleusFlow contain any unsafe Rust code?</summary><div class="faq-answer"><p>No. Both the library crate and CLI binary enforce <code>#![forbid(unsafe_code)]</code> at the crate root per ADR-0001.</p></div></details>
+<details class="faq-item"><summary>How is NucleusFlow licensed?</summary><div class="faq-answer"><p>NucleusFlow and its documentation are dual-licensed under your choice of the <strong>Apache License, Version 2.0</strong> (<code>LICENSE-APACHE</code>) or the <strong>MIT License</strong> (<code>LICENSE-MIT</code>).</p></div></details>
 </div>
+</section>
 
-<div class="faq-list" id="faqList">
-<details class="faq-card" data-category="architecture">
-<summary class="faq-summary">
-<span class="faq-question-wrap">
-<span class="faq-category-badge">Architecture</span>
-<span class="faq-question">Can I use NucleusFlow as a Rust library inside my own application, or is it only a CLI?</span>
-</span>
-<span class="faq-icon" aria-hidden="true"></span>
-</summary>
-<div class="faq-answer">
-<p>Both. Unlike monolithic static site binaries such as Hugo or Zola, NucleusFlow is published on Crates.io as both a library crate (<code>nucleusflow</code>) and a CLI binary. You can import <code>ContentProcessor</code>, <code>HandlebarsRenderer</code>, <code>HtmlGenerator</code>, or the top-level <code>NucleusFlow</code> orchestrator directly into your Rust services.</p>
-</div>
-</details>
+## Have a question not listed here?
 
-<details class="faq-card" data-category="architecture">
-<summary class="faq-summary">
-<span class="faq-question-wrap">
-<span class="faq-category-badge">Toolchain</span>
-<span class="faq-question">What is the Minimum Supported Rust Version (MSRV)?</span>
-</span>
-<span class="faq-icon" aria-hidden="true"></span>
-</summary>
-<div class="faq-answer">
-<p>NucleusFlow requires <strong>Rust 1.89.0</strong> or newer (2021 Edition). This floor is verified in CI and enforced at build time by <code>Cargo.toml</code> and <code>build.rs</code>.</p>
-</div>
-</details>
-
-<details class="faq-card" data-category="architecture">
-<summary class="faq-summary">
-<span class="faq-question-wrap">
-<span class="faq-category-badge">Concurrency</span>
-<span class="faq-question">Is NucleusFlow thread-safe for concurrent rendering?</span>
-</span>
-<span class="faq-icon" aria-hidden="true"></span>
-</summary>
-<div class="faq-answer">
-<p>Yes. Every core stage implements <code>Send + Sync</code> and the blanket <code>Shareable</code> trait (<code>.into_shared()</code>), wrapping instances in <code>Arc&lt;parking_lot::RwLock&lt;Self&gt;&gt;</code> so compiled Handlebars templates and assets can be shared safely across worker threads.</p>
-</div>
-</details>
-
-<details class="faq-card" data-category="formats">
-<summary class="faq-summary">
-<span class="faq-question-wrap">
-<span class="faq-category-badge">Markdown</span>
-<span class="faq-question">Which Markdown extensions and frontmatter formats are supported?</span>
-</span>
-<span class="faq-icon" aria-hidden="true"></span>
-</summary>
-<div class="faq-answer">
-<p><code>MarkdownProcessor</code> parses CommonMark plus GitHub Flavored Markdown (GFM tables, footnotes, and strikethrough) via <code>pulldown-cmark</code> 0.13.5, and extracts <code>---</code> fenced YAML 1.2 frontmatter via <code>noyalib</code> 0.0.58.</p>
-</div>
-</details>
-
-<details class="faq-card" data-category="formats">
-<summary class="faq-summary">
-<span class="faq-question-wrap">
-<span class="faq-category-badge">Templating</span>
-<span class="faq-question">Why does NucleusFlow use Handlebars (.hbs) templates?</span>
-</span>
-<span class="faq-icon" aria-hidden="true"></span>
-</summary>
-<div class="faq-answer">
-<p>Handlebars enforces logic-less templates with clear separation between presentation layouts and Rust business logic, while supporting partials, custom <code>TemplateHelper</code> functions, and strict variable checking via the battle-tested <code>handlebars</code> 6.2 crate.</p>
-</div>
-</details>
-
-<details class="faq-card" data-category="formats">
-<summary class="faq-summary">
-<span class="faq-question-wrap">
-<span class="faq-category-badge">HTML5</span>
-<span class="faq-question">Does NucleusFlow validate and minify HTML5 output automatically?</span>
-</span>
-<span class="faq-icon" aria-hidden="true"></span>
-</summary>
-<div class="faq-answer">
-<p>Yes. <code>HtmlGenerator</code> verifies structural HTML5 tag balance (accounting for void elements like <code>img</code> and <code>meta</code> as well as optional-closing elements like <code>p</code> and <code>li</code>) and minifies HTML, inline CSS, and inline JS in <code>~8.1 µs</code> using <code>minify-html</code> 0.18.1.</p>
-</div>
-</details>
-
-<details class="faq-card" data-category="security">
-<summary class="faq-summary">
-<span class="faq-question-wrap">
-<span class="faq-category-badge">Safety</span>
-<span class="faq-question">Does NucleusFlow contain any unsafe Rust code?</span>
-</span>
-<span class="faq-icon" aria-hidden="true"></span>
-</summary>
-<div class="faq-answer">
-<p>No. Both the library crate and CLI binary enforce <code>#![forbid(unsafe_code)]</code> at the crate root per ADR-0001.</p>
-</div>
-</details>
-
-<details class="faq-card" data-category="security">
-<summary class="faq-summary">
-<span class="faq-question-wrap">
-<span class="faq-category-badge">Licensing</span>
-<span class="faq-question">How is NucleusFlow licensed?</span>
-</span>
-<span class="faq-icon" aria-hidden="true"></span>
-</summary>
-<div class="faq-answer">
-<p>NucleusFlow and its documentation are dual-licensed under your choice of the <strong>Apache License, Version 2.0</strong> (<code>LICENSE-APACHE</code>) or the <strong>MIT License</strong> (<code>LICENSE-MIT</code>).</p>
-</div>
-</details>
-</div>
-
-<div class="faq-no-results" id="faqNoResults" role="status" aria-live="polite">
-<div class="faq-no-results-icon" aria-hidden="true"></div>
-<h2>No matching questions found</h2>
-<p>Try searching for broader terms such as &ldquo;Handlebars&rdquo;, &ldquo;YAML&rdquo;, &ldquo;MSRV&rdquo;, or &ldquo;CLI&rdquo;.</p>
-<button type="button" class="faq-reset-btn" id="faqResetBtn">Reset search &amp; filters</button>
-</div>
-
-<div class="faq-help-card">
-<div class="faq-help-icon" aria-hidden="true"></div>
-<div class="faq-help-content">
-<h2>Have a question not listed here?</h2>
-<p>Explore the documentation guides, open an issue on GitHub, or contact the maintainer directly.</p>
-<div class="faq-help-actions">
-<a href="/getting-started/" class="primary">Getting Started Guide</a>
-<a href="https://github.com/sebastienrousseau/nucleusflow/issues" class="secondary" target="_blank" rel="noopener">GitHub Issues</a>
-<a href="/contact/" class="secondary">Contact Support</a>
-</div>
-</div>
-</div>
-</div>
+Read the [getting started guide](/getting-started/), open an [issue on GitHub](https://github.com/sebastienrousseau/nucleusflow/issues) or [contact the maintainer](/contact/).
 
 ---
 
@@ -1074,6 +732,8 @@ NucleusFlow builds upon and integrates with open-source Rust crates maintained b
 * **[dtt](https://crates.io/crates/dtt)**: Date, time, and timezone utilities for structured build timestamps.
 * **[ssg](https://static-site-generator.com/)**: The Static Site Generator compiling this documentation portal (`nucleusflow.com`).
 * **[Skeletonic CSS](https://skeletonic.com/)**: Lightweight, WCAG 2.2 Level AAA CSS layout foundation.
+
+The [acknowledgements](/thanks/) list every project NucleusFlow and this website build on.
 
 ---
 

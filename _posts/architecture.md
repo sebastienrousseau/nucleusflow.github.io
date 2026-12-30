@@ -1,84 +1,84 @@
 ---
-author: "Sebastien Rousseau"
+name: "NucleusFlow"
+short_name: "nucleusflow"
 title: "Pipeline Architecture: Three-Stage Trait Design"
 description: "NucleusFlow's three-stage Rust architecture: ContentProcessor, HandlebarsRenderer with RwLock caching, HtmlGenerator, and the architecture decision records."
 keywords: "nucleusflow architecture, rust static site generator design, trait-based content pipeline, parking_lot RwLock template cache, rust ADR, memory-safe ssg"
-date: "2026-10-31T00:00:00+00:00"
-updated: "2026-10-31T00:00:00+00:00"
-apple_status_bar_style: "black-translucent"
-apple-touch-icon: "https://cloudcdn.pro/nucleusflow/v1/icons/192x192.png"
-banner: "https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg"
-canonical: "https://nucleusflow.com/architecture/"
-Category: "Documentation"
-item_url: "https://nucleusflow.com/architecture/"
-lang: "en-GB"
+author: "Sebastien Rousseau"
+date: "2026-10-31"
+language: "en-GB"
+layout: "page"
+permalink: "https://nucleusflow.com/architecture/"
 eyebrow: "System Design"
 headline: "Three-Stage Pipeline Architecture"
 lead: "How NucleusFlow processes Markdown, templates, and HTML5 with deterministic concurrency."
-layout: "page"
-locale: "en_GB"
+nav_migration: "true"
+docs_nav: "true"
+pager: "true"
+date_label: "31 October 2026"
+crumb_label: "Architecture"
+crumb_section_label: "Docs"
+crumb_section_href: "getting-started/"
+prev_href: "api/"
+prev_label: "API and CLI reference"
+next_href: "benchmarks/"
+next_label: "Benchmarks"
+edit_url: "https://github.com/sebastienrousseau/nucleusflow.github.io/edit/main/_posts/architecture.md"
+issue_url: "https://github.com/sebastienrousseau/nucleusflow.github.io/issues/new/choose"
+brand_name: "NucleusFlow"
+nav_extra_label: "Benchmarks"
+nav_extra_url: "/benchmarks/"
+nav_install_label: "Install"
+nav_install_href: "getting-started/"
+nav_repo_label: "NucleusFlow source code"
+label_features: "Formats"
+slug_features: "formats/"
+slug_contribute: "contributing/"
+slug_documentation: "api/"
+label_command_reference: "API and CLI reference"
+slug_migration: "architecture/"
+migration_label: "Architecture"
+label_verifying: "Security"
+label_api_reference: "Rust docs (docs.rs)"
+slug_made_with: "made-with-ssg/"
+favicon_url: "https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg"
+touch_icon_url: "https://cloudcdn.pro/nucleusflow/v1/icons/192x192.png"
 logo: "https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg"
-manifest: "/manifest.json"
-name: "NucleusFlow"
-permalink: "https://nucleusflow.com/architecture/"
-robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
-rss: "/rss.xml"
-short_name: "nucleusflow"
-subtitle: "How NucleusFlow processes Markdown, templates, and HTML5 with deterministic concurrency."
-theme_color: "#11355c"
-twitter_card: "summary_large_image"
-url: "https://nucleusflow.com/architecture/"
-viewport: "width=device-width, initial-scale=1, shrink-to-fit=no"
-author_url: "https://sebastienrousseau.com/"
-copyright_year: "2026"
-licence_note: "Dual-licensed under Apache-2.0 or MIT."
-tagline: "Fast, flexible, and secure static site generator and content processing pipeline in Rust with zero unsafe code."
-license_url: "https://opensource.org/licenses/Apache-2.0"
-favicon_ico: "https://cloudcdn.pro/nucleusflow/v1/favicon.ico"
-touch_icon: "https://cloudcdn.pro/nucleusflow/v1/icons/192x192.png"
-img_origin: "https://cloudcdn.pro"
+og_image: "https://cloudcdn.pro/stocks/images/corporate-finance-1200.webp"
+og_image_width: "1200"
+og_image_height: "742"
 form_origin: "https://formspree.io"
-og_locale: "en_GB"
-language: "en-GB"
+app_id: "software"
+app_name: "NucleusFlow"
+app_description: "Fast, flexible, and secure static site generator and content processing pipeline in Rust with zero unsafe code."
+app_os: "Linux, macOS, Windows"
+app_language: "Rust"
+app_price_currency: "GBP"
+app_license: "[\"https://opensource.org/licenses/Apache-2.0\", \"https://opensource.org/licenses/MIT\"]"
+repo_url: "https://github.com/sebastienrousseau/nucleusflow"
+repo_label: "Source code"
+package_url: "https://crates.io/crates/nucleusflow"
+package_label: "crates.io"
+api_url: "https://docs.rs/nucleusflow"
+author_name: "Sebastien Rousseau"
+author_url: "https://sebastienrousseau.com/"
+author_same_as: "https://github.com/sebastienrousseau"
+licence_href: "terms/"
+footer_tagline: "Fast, flexible, and secure static site generator and content processing pipeline in Rust with zero unsafe code."
+copyright_year: "2026"
+copyright_url: "https://sebastienrousseau.com/"
+copyright_holder: "Sebastien Rousseau"
+licence_note: "Dual-licensed under Apache-2.0 or MIT."
 ---
 
 ## 1. End-to-End Execution Flow
 
 NucleusFlow decouples static site generation into three composable stages coordinated by `NucleusFlow`:
 
-```text
-+-------------------------------------------------------------------------+
-|                        Configuration & CLI Layer                        |
-|   ConfigBuilder (nucleusflow.toml + NUCLEUSFLOW_* env) / clap 4.5 CLI   |
-+------------------------------------+------------------------------------+
-                                     |
-                                     v
-+-------------------------------------------------------------------------+
-|                    Stage 1: ContentProcessor (Processor)                |
-|  1. Enforce 10 MB input cap & path traversal sanitization               |
-|  2. Extract YAML 1.2 frontmatter (noyalib 0.0.58)                       |
-|  3. Parse CommonMark + GFM tables/footnotes (pulldown-cmark 0.13.5)     |
-|  4. Synthesize <nav class="toc"> & Schema.org JSON-LD metadata          |
-|  5. Enforce ALLOWED_HTML_TAGS & block XSS attribute/URI patterns        |
-+------------------------------------+------------------------------------+
-                                     |
-                                     v
-+-------------------------------------------------------------------------+
-|                 Stage 2: HandlebarsRenderer (TemplateRenderer)          |
-|  1. Validate balanced braces & strict-mode context variables            |
-|  2. Read compiled .hbs templates from Arc<parking_lot::RwLock<...>>     |
-|  3. Evaluate partials and custom TemplateHelper implementations         |
-+------------------------------------+------------------------------------+
-                                     |
-                                     v
-+-------------------------------------------------------------------------+
-|                     Stage 3: HtmlGenerator (Generator)                  |
-|  1. Verify HTML5 structural tag balance (void & optional-close aware)   |
-|  2. Inject HTML-escaped <meta> tags into <head>                         |
-|  3. Minify HTML/CSS/JS (minify-html 0.18.1) or pretty-print             |
-|  4. Copy cached static assets & write output files (0o644 permissions)  |
-+-------------------------------------------------------------------------+
-```
+1. **Configuration and CLI**: `ConfigBuilder` merges `nucleusflow.toml` with `NUCLEUSFLOW_*` environment variables; `clap` 4.5 parses the command line.
+2. **Stage 1**: `ContentProcessor` (`Processor`): Enforces the 10 MB input cap and path traversal checks, extracts YAML 1.2 frontmatter (`noyalib` 0.0.58), parses CommonMark + GFM tables and footnotes (`pulldown-cmark` 0.13.5), builds `<nav class="toc">` and Schema.org JSON-LD metadata, enforces `ALLOWED_HTML_TAGS` and blocks XSS attribute and URI patterns.
+3. **Stage 2**: `HandlebarsRenderer` (`TemplateRenderer`): Validates balanced braces and strict-mode context variables, reads compiled `.hbs` templates from `Arc<parking_lot::RwLock<...>>`, evaluates partials and custom `TemplateHelper` implementations.
+4. **Stage 3**: `HtmlGenerator` (`Generator`): Verifies HTML5 tag balance (void and optional-close aware), injects HTML-escaped `<meta>` tags into `<head>`, minifies HTML, CSS and JS (`minify-html` 0.18.1) or pretty-prints, copies cached static assets and writes output files (`0o644` permissions).
 
 ---
 

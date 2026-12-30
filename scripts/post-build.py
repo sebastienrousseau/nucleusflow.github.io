@@ -34,37 +34,16 @@ LEGAL_DOCS = {
     "made-with-ssg",
 }
 
-UNWRAP_TAGS = ("<div", "<section", "<details", "<table")
 AMP_RE = re.compile(r"&(?!(?:[a-zA-Z][a-zA-Z0-9]+|#\d+|#[xX][0-9a-fA-F]+);)")
 SCRIPT_SPLIT_RE = re.compile(
     r"(<script\b[^>]*>.*?</script\b[^>]*>)", flags=re.DOTALL | re.IGNORECASE
 )
-
-HTML_REPLACEMENTS = (
-    ("<pre>&lt;code&gt;", "<pre><code>"),
-    ("&lt;code&gt;", "<code>"),
-    ("&lt;/code&gt;&lt;/pre&gt;", "</code></pre>"),
-    ("&lt;/code&gt;", "</code>"),
-    ("&lt;/pre&gt;", "</pre>"),
-    ("</pre></p>", "</pre>"),
-    ("</div></p>", "</div>"),
-    ("<p><div>", "<div>"),
-    ("<p><div ", "<div "),
-    ("<p><pre>", "<pre>"),
-    ("< 0.8 ms", "&lt; 0.8 ms"),
-    ("&lt;b&gt;", "<b>"),
-    ("&lt;/b&gt;", "</b>"),
-    ("&lt;small&gt;", "<small>"),
-    ("&lt;/small&gt;", "</small>"),
-    ("&lt;details&gt;", "<details>"),
-    ("&lt;/details&gt;", "</details>"),
-    ("&lt;summary&gt;", "<summary>"),
-    ("&lt;/summary&gt;", "</summary>"),
-    (
-        "&lt;summary class=&quot;faq-summary&quot;&gt;",
-        '<summary class="faq-summary">',
-    ),
+DESCRIPTION_RE = re.compile(r'<meta name="description" content="([^"]*)"')
+SOCIAL_RE = re.compile(
+    r'(<meta (?:property|name)="(?:og|twitter):description" content=")[^"]*"'
 )
+ROBOTS_RE = re.compile(r'<meta name="robots"[^>]*>\s*')
+NOINDEX = '<meta name="robots" content="noindex, follow">'
 
 
 def resolve_build_date() -> str:
@@ -251,17 +230,12 @@ def write_static_meta(output_dir: str, base_url: str) -> None:
         "/* SITE */\n"
         f"URL: {base_url}/\n"
         "Standards: HTML5, CSS4, WCAG 2.2 AAA, CommonMark, YAML 1.2\n"
-        "Generator: Static Site Generator (ssg) + Skeletonic CSS (Visage)\n"
+        "Generator: Static Site Generator (ssg) with the ssg-themes opensource theme\n"
     )
     with open(
         os.path.join(output_dir, "humans.txt"), "w", encoding="utf-8"
     ) as handle:
         handle.write(humans_txt)
-
-
-def _unwrap_block(match: re.Match[str]) -> str:
-    inner = match.group(1)
-    return inner if any(tag in inner for tag in UNWRAP_TAGS) else match.group(0)
 
 
 def encode_raw_amp(html: str) -> str:
@@ -272,48 +246,32 @@ def encode_raw_amp(html: str) -> str:
     return "".join(parts)
 
 
-def clean_html_content(content: str, base_url: str) -> str:
-    """Normalize local URLs, unwrap block code wrappers, and fix entity escaping."""
-    content = content.replace("http://127.0.0.1:8000", base_url)
-    content = content.replace("http://localhost:8000", base_url)
+def share_description(html: str) -> str:
+    """Give link previews the page's own description.
 
-    for pattern in (
-        r'<pre><code><span class="text plain">(.*?)</span></code></pre>',
-        r'<pre><code class="language-html">(.*?)</code></pre>',
-        r"<pre><code>(.*?)</code></pre>",
-    ):
-        content = re.sub(pattern, _unwrap_block, content, flags=re.DOTALL)
-
-    content = re.sub(
-        r"<pre>&lt;code class=&quot;(.*?)&quot;&gt;",
-        r'<pre><code class="\1">',
-        content,
-    )
-    for target, replacement in HTML_REPLACEMENTS:
-        content = content.replace(target, replacement)
-
-    content = re.sub(
-        r"&lt;details class=&quot;faq-card&quot; data-category=&quot;([^&]+)&quot;&gt;",
-        r'<details class="faq-card" data-category="\1">',
-        content,
-    )
-    content = re.sub(
-        r"<pre><code>.*?</code></pre>",
-        lambda m: m.group(0).replace("<p>", "").replace("</p>", ""),
-        content,
-        flags=re.DOTALL,
-    )
-    return encode_raw_amp(content)
+    ssg fills og:description and twitter:description from the first words
+    of the body, breadcrumbs included, when the theme does not set them.
+    """
+    found = DESCRIPTION_RE.search(html)
+    if not found:
+        return html
+    return SOCIAL_RE.sub(lambda m: f'{m.group(1)}{found.group(1)}"', html)
 
 
-def process_html_files(output_dir: str, base_url: str) -> None:
-    """Apply HTML cleanup across all compiled HTML files in output_dir."""
-    for html_file in glob.glob(f"{output_dir}/**/*.html", recursive=True):
-        with open(html_file, "r", encoding="utf-8") as handle:
-            content = handle.read()
-        cleaned = clean_html_content(content, base_url)
-        with open(html_file, "w", encoding="utf-8") as handle:
-            handle.write(cleaned)
+def mark_noindex(html: str) -> str:
+    """Keep a utility page out of search results; the theme has no key for it."""
+    html = ROBOTS_RE.sub("", html)
+    return html.replace("</head>", f"{NOINDEX}</head>", 1)
+
+
+def process_html_files(output_dir: str) -> None:
+    """Finish the head and the entities of every compiled page."""
+    for page in Path(output_dir).rglob("*.html"):
+        html = page.read_text(encoding="utf-8")
+        html = share_description(encode_raw_amp(html))
+        if page.relative_to(output_dir).as_posix().startswith(EXCLUDED_PREFIXES):
+            html = mark_noindex(html)
+        page.write_text(html, encoding="utf-8")
 
 
 def update_manifests(output_dir: str) -> None:
@@ -323,7 +281,7 @@ def update_manifests(output_dir: str) -> None:
     ):
         with open(manifest_file, "r", encoding="utf-8") as handle:
             m_data = json.load(handle)
-        m_data["theme_color"] = "#11355c"
+        m_data["theme_color"] = "#1C1C1E"
         if not m_data.get("background_color"):
             m_data["background_color"] = "#ffffff"
         with open(manifest_file, "w", encoding="utf-8") as handle:
@@ -334,7 +292,7 @@ def post_build(output_dir: str = "public") -> None:
     """Run all post-build optimizations on output_dir."""
     url_count = write_sitemap(output_dir, BASE_URL)
     write_static_meta(output_dir, BASE_URL)
-    process_html_files(output_dir, BASE_URL)
+    process_html_files(output_dir)
     update_manifests(output_dir)
     print(f"Post-build optimization complete ({url_count} URLs).")
 

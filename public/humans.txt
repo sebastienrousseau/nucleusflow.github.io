@@ -6,4 +6,4 @@ Location: London, United Kingdom
 /* SITE */
 URL: https://nucleusflow.com/
 Standards: HTML5, CSS4, WCAG 2.2 AAA, CommonMark, YAML 1.2
-Generator: Static Site Generator (ssg) + Skeletonic CSS (Visage)
+Generator: Static Site Generator (ssg) with the ssg-themes opensource theme

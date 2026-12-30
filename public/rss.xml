@@ -13,7 +13,6 @@
       <guid isPermaLink="true">https://nucleusflow.com/api/</guid>
       <pubDate></pubDate>
       <author>Sebastien Rousseau</author>
-      <enclosure url="https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg" type="image/jpeg" length="0"/>
     </item>
     <item>
       <title>About NucleusFlow: Engineering Principles & Governance</title>
@@ -22,7 +21,6 @@
       <guid isPermaLink="true">https://nucleusflow.com/about/</guid>
       <pubDate></pubDate>
       <author>Sebastien Rousseau</author>
-      <enclosure url="https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg" type="image/jpeg" length="0"/>
     </item>
     <item>
       <title>Accessibility Statement (WCAG 2.2 Level AAA) | NucleusFlow</title>
@@ -31,7 +29,6 @@
       <guid isPermaLink="true">https://nucleusflow.com/accessibility/</guid>
       <pubDate></pubDate>
       <author>Sebastien Rousseau</author>
-      <enclosure url="https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg" type="image/jpeg" length="0"/>
     </item>
     <item>
       <title>Acknowledgements & Open-Source Credits | NucleusFlow</title>
@@ -40,7 +37,6 @@
       <guid isPermaLink="true">https://nucleusflow.com/thanks/</guid>
       <pubDate></pubDate>
       <author>Sebastien Rousseau</author>
-      <enclosure url="https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg" type="image/jpeg" length="0"/>
     </item>
     <item>
       <title>Benchmarks: Sub-30 Microsecond Rust Content Pipeline</title>
@@ -49,7 +45,6 @@
       <guid isPermaLink="true">https://nucleusflow.com/benchmarks/</guid>
       <pubDate></pubDate>
       <author>Sebastien Rousseau</author>
-      <enclosure url="https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg" type="image/jpeg" length="0"/>
     </item>
     <item>
       <title>Changelog: NucleusFlow Library & Documentation</title>
@@ -58,7 +53,6 @@
       <guid isPermaLink="true">https://nucleusflow.com/changelog/</guid>
       <pubDate></pubDate>
       <author>Sebastien Rousseau</author>
-      <enclosure url="https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg" type="image/jpeg" length="0"/>
     </item>
     <item>
       <title>Contact & Support: Discussions, Issues & Security</title>
@@ -67,7 +61,6 @@
       <guid isPermaLink="true">https://nucleusflow.com/contact/</guid>
       <pubDate></pubDate>
       <author>Sebastien Rousseau</author>
-      <enclosure url="https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg" type="image/jpeg" length="0"/>
     </item>
     <item>
       <title>Contributing to NucleusFlow: Workflow & Quality Gates</title>
@@ -76,7 +69,6 @@
       <guid isPermaLink="true">https://nucleusflow.com/contributing/</guid>
       <pubDate></pubDate>
       <author>Sebastien Rousseau</author>
-      <enclosure url="https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg" type="image/jpeg" length="0"/>
     </item>
     <item>
       <title>Frequently Asked Questions (FAQ) | NucleusFlow</title>
@@ -85,7 +77,6 @@
       <guid isPermaLink="true">https://nucleusflow.com/faqs/</guid>
       <pubDate></pubDate>
       <author>Sebastien Rousseau</author>
-      <enclosure url="https://cloudcdn.pro/stocks/images/quantum-computer-room-1200.webp" type="image/webp" length="0"/>
     </item>
     <item>
       <title>Getting Started with NucleusFlow: CLI & Library</title>
@@ -94,25 +85,22 @@
       <guid isPermaLink="true">https://nucleusflow.com/getting-started/</guid>
       <pubDate></pubDate>
       <author>Sebastien Rousseau</author>
-      <enclosure url="https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg" type="image/jpeg" length="0"/>
     </item>
     <item>
       <title>Made with SSG & Skeletonic CSS | NucleusFlow Documentation</title>
       <link>https://nucleusflow.com/made-with-ssg/</link>
-      <description>How nucleusflow.com is compiled using the Rust Static Site Generator (ssg 0.0.77) and styled with the Skeletonic CSS Visage design system.</description>
+      <description>How nucleusflow.com is compiled using the Rust Static Site Generator (ssg 0.0.77) and styled with the Opensource theme and Skeletonic CSS.</description>
       <guid isPermaLink="true">https://nucleusflow.com/made-with-ssg/</guid>
       <pubDate></pubDate>
       <author>Sebastien Rousseau</author>
-      <enclosure url="https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg" type="image/jpeg" length="0"/>
     </item>
     <item>
       <title>Offline Mode | NucleusFlow Documentation</title>
       <link>https://nucleusflow.com/offline/</link>
-      <description>You are currently offline. Cached NucleusFlow documentation pages remain accessible through the Service Worker.</description>
+      <description>This NucleusFlow page needs a network connection. The command-line help and manual page work without one.</description>
       <guid isPermaLink="true">https://nucleusflow.com/offline/</guid>
       <pubDate></pubDate>
       <author>Sebastien Rousseau</author>
-      <enclosure url="https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg" type="image/jpeg" length="0"/>
     </item>
     <item>
       <title>Pipeline Architecture: Three-Stage Trait Design</title>
@@ -121,7 +109,6 @@
       <guid isPermaLink="true">https://nucleusflow.com/architecture/</guid>
       <pubDate></pubDate>
       <author>Sebastien Rousseau</author>
-      <enclosure url="https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg" type="image/jpeg" length="0"/>
     </item>
     <item>
       <title>Privacy Policy: Zero Telemetry & Zero Cookies | NucleusFlow</title>
@@ -130,7 +117,6 @@
       <guid isPermaLink="true">https://nucleusflow.com/privacy/</guid>
       <pubDate></pubDate>
       <author>Sebastien Rousseau</author>
-      <enclosure url="https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg" type="image/jpeg" length="0"/>
     </item>
     <item>
       <title>Security & Memory Safety: Zero Unsafe Rust & XSS Defense</title>
@@ -139,7 +125,6 @@
       <guid isPermaLink="true">https://nucleusflow.com/security/</guid>
       <pubDate></pubDate>
       <author>Sebastien Rousseau</author>
-      <enclosure url="https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg" type="image/jpeg" length="0"/>
     </item>
     <item>
       <title>Supported Formats: CommonMark, GFM, YAML & Handlebars</title>
@@ -148,7 +133,6 @@
       <guid isPermaLink="true">https://nucleusflow.com/formats/</guid>
       <pubDate></pubDate>
       <author>Sebastien Rousseau</author>
-      <enclosure url="https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg" type="image/jpeg" length="0"/>
     </item>
     <item>
       <title>Terms of Use & Open-Source Licensing | NucleusFlow</title>
@@ -157,7 +141,6 @@
       <guid isPermaLink="true">https://nucleusflow.com/terms/</guid>
       <pubDate></pubDate>
       <author>Sebastien Rousseau</author>
-      <enclosure url="https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg" type="image/jpeg" length="0"/>
     </item>
     <item>
       <title>Use Cases: Documentation, Embedded Pipelines & CI/CD</title>
@@ -166,7 +149,6 @@
       <guid isPermaLink="true">https://nucleusflow.com/use-cases/</guid>
       <pubDate></pubDate>
       <author>Sebastien Rousseau</author>
-      <enclosure url="https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg" type="image/jpeg" length="0"/>
     </item>
   </channel>
 </rss>

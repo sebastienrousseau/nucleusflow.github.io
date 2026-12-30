@@ -110,7 +110,7 @@
     <id>https://nucleusflow.com/made-with-ssg/</id>
     <updated></updated>
     <published></published>
-    <summary>How nucleusflow.com is compiled using the Rust Static Site Generator (ssg 0.0.77) and styled with the Skeletonic CSS Visage design system.</summary>
+    <summary>How nucleusflow.com is compiled using the Rust Static Site Generator (ssg 0.0.77) and styled with the Opensource theme and Skeletonic CSS.</summary>
     <author><name>Sebastien Rousseau</name></author>
   </entry>
   <entry>
@@ -119,7 +119,7 @@
     <id>https://nucleusflow.com/offline/</id>
     <updated></updated>
     <published></published>
-    <summary>You are currently offline. Cached NucleusFlow documentation pages remain accessible through the Service Worker.</summary>
+    <summary>This NucleusFlow page needs a network connection. The command-line help and manual page work without one.</summary>
     <author><name>Sebastien Rousseau</name></author>
   </entry>
   <entry>

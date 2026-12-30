@@ -95,10 +95,10 @@ make build
 make audit
 
 # Serve locally for preview
-python3 -m http.server 8000 --directory docs
+make serve
 ```
 
-Navigate to `http://localhost:8000` to inspect the generated documentation portal.
+Navigate to <http://127.0.0.1:8000/> to inspect the generated documentation portal.
 
 ---
 
@@ -118,8 +118,8 @@ The `nucleusflow` suite provides end-to-end tooling for Rust content processing,
 
 | Area | Capability | Status |
 | :--- | :--- | :--- |
-| Static Generation | Rust SSG v0.0.77 + Pipeline theme layouts | Active |
-| Accessibility | 100% WCAG 2.2 Level AAA compliance (>= 7.0:1 contrast) | Verified |
+| Static Generation | Rust SSG v0.0.77 + Opensource theme layouts | Active |
+| Accessibility | Colour tokens at WCAG 2.2 AAA contrast (7.0:1 or more), checked by CI | Active |
 | Content Security | Strict Content-Security-Policy (CSP) with zero inline scripts | Enforced |
 | Integrity | SHA-384 Subresource Integrity (SRI) on all scripts and styles | Active |
 | Search Engine | Client-side zero-telemetry indexing via `search-index.json` | Active |
@@ -129,11 +129,8 @@ The `nucleusflow` suite provides end-to-end tooling for Rust content processing,
 
 ## Ecosystem comparison
 
-| Project | Zero Telemetry | WCAG 2.2 AAA | Subresource Integrity | Fast Native SSG |
-| :--- | :---: | :---: | :---: | :---: |
-| **NucleusFlow Web** | **Yes** | **Yes (7.09:1 worst)** | **Yes (SHA-384)** | **Yes (Rust SSG)** |
-| Docusaurus | No (Default telemetry) | Partial (AA) | No | No (Node.js) |
-| GitBook / Cloud Docs | No (Third-party hosted) | Partial (AA) | No | No (Proprietary SaaS) |
+This repository is one website, not a tool to choose between, and it has not been
+measured against other documentation sites, so this README makes no comparison.
 
 ---
 
@@ -145,8 +142,8 @@ Audit and regression suites are executed continuously on every commit:
 | :--- | ---: | :--- |
 | Full Site Compilation (20 Pages) | < 2.0s | Rust `ssg` 0.0.77, 32 plugins |
 | NucleusFlow Core Single-Page Pipeline | ~28.0 µs | Criterion 0.8, Apple Silicon M4, Rust 1.89.0 |
-| Worst Light Mode Contrast Ratio | 7.09:1 | WCAG 2.2 AAA (Threshold >= 7.0:1) |
-| Worst Dark Mode Contrast Ratio | 8.10:1 | WCAG 2.2 AAA (Threshold >= 7.0:1) |
+| Worst Light Mode Text Contrast | 7.22:1 | WCAG 2.2 AAA (Threshold >= 7.0:1) |
+| Worst Dark Mode Text Contrast | 7.32:1 | WCAG 2.2 AAA (Threshold >= 7.0:1) |
 | Lighthouse Performance / A11y | 100 / 100 | Clean ECMAScript, zero heavy runtimes |
 
 ---
@@ -154,10 +151,10 @@ Audit and regression suites are executed continuously on every commit:
 ## Features
 
 - **Rust Static Site Generator (SSG)**: Markdown content parsing and template compilation with sub-second page generation.
-- **Visage Design System**: Responsive glass-morphism sticky header, squircle buttons, and smooth contrast-mode toggling on Skeletonic CSS.
+- **Opensource Theme**: Documentation menu, breadcrumbs, previous and next links, search, and a system, light and dark mode control on Skeletonic CSS.
 - **Subresource Integrity (SRI)**: SHA-384 cryptographic digests enforced across all fingerprinted assets.
 - **Zero Third-Party Tracking**: Completely self-hosted static assets and brand icons on `cloudcdn.pro`.
-- **Offline PWA Readiness**: Web App Manifest generation, Service Worker (`sw.js`), and offline fallback routes.
+- **Offline Page**: A web app manifest and an `/offline/` page. A service worker (`sw.js`) is published, but no page registers it.
 - **AI Integration Manifests**: Machine-readable `llms.txt`, `llms-full.txt`, and Agent API documentation.
 
 ---
@@ -174,7 +171,7 @@ Site configuration is governed by `config/ssg.json` and `ssg.toml`:
 }
 ```
 
-Template layouts reside in `_layouts/` with Markdown articles under `_posts/`. The layouts come from the `pipeline` theme in [ssg-themes](https://github.com/sebastienrousseau/ssg-themes.github.io) (`make theme-sync`). The compiled site in `public/` is served by Cloudflare Workers static assets (`wrangler.jsonc`); see [`docs/WEBSITE-RUNBOOK.md`](docs/WEBSITE-RUNBOOK.md).
+Template layouts reside in `_layouts/` with Markdown articles under `_posts/`. The layouts come from the `opensource` theme in [ssg-themes](https://github.com/sebastienrousseau/ssg-themes.github.io) (`make theme-sync`). The compiled site in `public/` is served by Cloudflare Workers static assets (`wrangler.jsonc`); see [`docs/WEBSITE-RUNBOOK.md`](docs/WEBSITE-RUNBOOK.md).
 
 ---
 

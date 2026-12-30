@@ -12,38 +12,35 @@ Cloudflare Workers static assets.
 
 ## Build flow
 
-```text
-_posts/ + _layouts/ + ssg.toml
-              |
-              v
-          ssg 0.0.77
-              |
-              v
-         public/ tree
-              |
-              v
-     post-build optimization
-              |
-              v
-    CI accessibility & lint gates
-              |
-              v
-  Cloudflare Workers deployment
+```mermaid
+flowchart TB
+  S["_posts/, _layouts/ and ssg.toml"] --> B["ssg 0.0.77"]
+  B --> P["Post-build scripts"]
+  P --> O["public/"]
+  O --> G["Audits and tests"]
+  G --> W["Cloudflare Workers"]
 ```
+
+Figure 1. From source to the live site. Arrows show the order of the steps;
+a failed audit or test stops the site being deployed.
+
+Terms & units: ssg is the Rust static site generator that turns the Markdown in
+`_posts/` into pages.
 
 ## Theme and design system
 
-The site is built on the Skeletonic CSS layout engine with an Apple Human Interface
-Guidelines (HIG) Visage design system. It provides a sticky glass navigation bar,
-squircle action buttons, responsive mobile drawer navigation, and accessible dark/light
-theme auto-detection with zero visual flash. Color tokens are audited against
-WCAG 2.2 Level AAA contrast ratios (at least 7.0:1 for text, 4.5:1 for headings).
+The site is built on Skeletonic CSS and the Opensource theme: a charcoal top bar
+with search and a system, light and dark mode control, a documentation menu, and
+previous and next links. `audit/contrast.py` reads the colours from the stylesheet
+and holds text to 7:1 (WCAG 2.2 Level AAA) in both modes.
 
-The layouts are the `pipeline` theme of
+The layouts are the `opensource` theme of
 [ssg-themes](https://github.com/sebastienrousseau/ssg-themes.github.io), kept
 byte-identical by `make theme-sync` and the CI "Layouts match the theme" job.
-The theme is anonymous: the site's name, logo, favicons, author, licence line
-and the CSP's image and form origins are front matter in every `_posts/` page.
+The theme is anonymous: the site's name, favicon, links, author, licence line
+and the CSP's form origin are front matter in every `_posts/` page. After the
+build, `scripts/post-build.py` marks the utility pages `noindex` and
+`scripts/bundle-css.py` joins the stylesheets into one file.
 
 ## Security and privacy
 

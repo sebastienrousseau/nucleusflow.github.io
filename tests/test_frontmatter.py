@@ -103,5 +103,30 @@ def test_write_sitemap_removes_news_sitemaps_and_update_manifests_normalizes(tmp
     pb.update_manifests(str(tmp_path))
     import json
     data = json.loads(manifest.read_text(encoding="utf-8"))
-    assert data["theme_color"] == "#11355c"
+    assert data["theme_color"] == "#1C1C1E"
     assert data["background_color"] == "#ffffff"
+
+
+HEAD = (
+    '<head><meta name="description" content="What it is">'
+    '<meta property="og:description" content="Home Crumb Body">'
+    '<meta name="robots" content="max-snippet:-1"></head>'
+)
+
+
+def test_link_previews_use_the_page_description():
+    assert '"og:description" content="What it is"' in pb.share_description(HEAD)
+
+
+def test_only_utility_pages_are_noindex(tmp_path):
+    for rel in ("404", "offline", "about"):
+        (tmp_path / rel).mkdir()
+        (tmp_path / rel / "index.html").write_text(HEAD, encoding="utf-8")
+    pb.process_html_files(str(tmp_path))
+    robots = {
+        rel: (tmp_path / rel / "index.html").read_text(encoding="utf-8")
+        for rel in ("404", "offline", "about")
+    }
+    assert robots["404"].count('name="robots"') == 1
+    assert 'content="noindex' in robots["404"] and 'content="noindex' in robots["offline"]
+    assert "noindex" not in robots["about"]
