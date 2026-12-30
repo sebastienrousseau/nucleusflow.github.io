@@ -15,5 +15,5 @@ template_dir = "_layouts"
 serve_dir = "public"
 
 author = "Sebastien Rousseau"
-theme_color = "#11355c"
+theme_color = "#1C1C1E"
 apple_status_bar_style = "black-translucent"

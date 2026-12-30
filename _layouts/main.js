@@ -1,217 +1,218 @@
-/* SPDX-License-Identifier: MIT
- * Pipeline theme runtime: colour mode, navigation drawer, search slot, FAQ filter. */
-
-'use strict';
-
+/*!
+ * Theme behaviour: a navigation disclosure and a theme toggle.
+ *
+ * Both controls are present and usable in the markup before this file
+ * runs; this only upgrades them.
+ */
 (function () {
-  var root = document.documentElement;
+  'use strict';
 
-  /* 1. Visage 3-State Theme Engine */
-  function applyTheme(mode) {
-    root.setAttribute('data-theme-mode', mode);
-    if (mode === 'system') {
-      root.removeAttribute('data-theme');
-      try { localStorage.removeItem('theme'); } catch (e) {}
+  function ready(fn) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', fn, { once: true });
     } else {
-      root.setAttribute('data-theme', mode);
-      try { localStorage.setItem('theme', mode); } catch (e) {}
-    }
-
-    var state = document.getElementById('mode-state');
-    var button = document.getElementById('mode-toggle');
-    if (state) {
-      var label = mode === 'system' ? state.getAttribute('data-label-system')
-        : button && button.getAttribute('data-label-' + mode);
-      state.textContent = label || mode;
+      fn();
     }
   }
 
-  function initThemeToggle() {
-    var modeToggle = document.getElementById('mode-toggle');
-    if (!modeToggle) return;
-    var order = ['system', 'light', 'dark'];
-    function currentMode() {
-      var val = root.getAttribute('data-theme');
-      return val === 'light' || val === 'dark' ? val : 'system';
-    }
-    applyTheme(currentMode());
-    modeToggle.addEventListener('click', function () {
-      var next = order[(order.indexOf(currentMode()) + 1) % order.length];
-      applyTheme(next);
-    });
-  }
+  ready(function () {
+    var root = document.documentElement;
 
-  /* 2. Responsive Navigation Drawer */
-  function initNavigationDrawer() {
-    var navToggle = document.getElementById('navToggle') || document.getElementById('navbarToggle');
-    var navMenu = document.getElementById('navMenu') || document.getElementById('navbarMenu');
-    function navbarToggle(open) {
-      if (!navToggle || !navMenu) return;
-      navToggle.setAttribute('aria-expanded', String(open));
-      navMenu.setAttribute('data-open', String(open));
-    }
+    /* SSG 0.0.56 predates automatic search-slot replacement. */
+    var searchSlot = document.querySelector('[data-ssg-search]');
+    var searchButton = document.getElementById('ssg-search-btn');
+    if (searchSlot && searchButton) searchSlot.replaceWith(searchButton);
 
-    if (!navToggle || !navMenu) return;
-    navbarToggle(false);
-    navToggle.addEventListener('click', function () {
-      var isOpen = navToggle.getAttribute('aria-expanded') === 'true';
-      navbarToggle(!isOpen);
-    });
-    navMenu.addEventListener('click', function (e) {
-      if (e.target.closest('a')) navbarToggle(false);
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
-        navbarToggle(false);
-        navToggle.focus();
-      }
-    });
-    document.addEventListener('click', function (e) {
-      if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) {
-        navbarToggle(false);
-      }
-    });
-  }
+    /* ---------------- navigation disclosure ---------------- */
+    var navToggle = document.getElementById('navToggle');
+    var navMenu = document.getElementById('navMenu');
 
-  /* 3. Search Slot & Modal Controller */
-  function placeSearch() {
-    var nav = document.getElementById('navMenu');
-    var slot = nav ? nav.querySelector('[data-ssg-search]') : null;
-    var btn = document.getElementById('ssg-search-btn');
-    if (slot && btn && btn !== slot) {
-      slot.replaceWith(btn);
-    } else if (nav && btn && btn.parentElement !== nav) {
-      nav.appendChild(btn);
-    }
-  }
+    if (navToggle && navMenu) {
+      var setNav = function (open) {
+        navToggle.setAttribute('aria-expanded', String(open));
+        navMenu.setAttribute('data-open', String(open));
+      };
 
-  /* 4. Interactive FAQ Controller */
-  function updateFaqCountLabel(countLabel, visibleCount, totalCount, query, currentCategory) {
-    if (!countLabel) return;
-    if (query) {
-      countLabel.textContent = 'Showing ' + visibleCount + ' of ' + totalCount + ' questions for "' + query + '"';
-    } else if (currentCategory !== 'all') {
-      var activePill = document.querySelector('.faq-pill.active');
-      var catName = activePill ? activePill.childNodes[0].textContent.trim() : currentCategory;
-      countLabel.textContent = 'Showing ' + visibleCount + ' of ' + totalCount + ' questions in ' + catName;
-    } else {
-      countLabel.textContent = 'Showing ' + visibleCount + ' of ' + totalCount + ' questions';
-    }
-  }
+      setNav(false);
 
-  function filterFaqCards(faqCards, currentCategory, query) {
-    var visibleCount = 0;
-    faqCards.forEach(function (card) {
-      var cardCategory = card.getAttribute('data-category') || '';
-      var categoryMatch = (currentCategory === 'all') || (cardCategory === currentCategory);
-      var textContent = (card.textContent || '').toLowerCase();
-      var searchMatch = !query || textContent.indexOf(query) !== -1;
-
-      if (categoryMatch && searchMatch) {
-        card.style.display = '';
-        visibleCount++;
-      } else {
-        card.style.display = 'none';
-      }
-    });
-    return visibleCount;
-  }
-
-  function bindFaqToggleAll(toggleAllBtn, faqCards) {
-    if (!toggleAllBtn) return;
-    toggleAllBtn.addEventListener('click', function () {
-      var nextState = toggleAllBtn.getAttribute('aria-expanded') !== 'true';
-      toggleAllBtn.setAttribute('aria-expanded', String(nextState));
-      var btnText = toggleAllBtn.querySelector('.btn-text');
-      if (btnText) {
-        btnText.textContent = nextState ? 'Collapse all' : 'Expand all';
-      }
-      faqCards.forEach(function (card) {
-        if (card.style.display !== 'none') card.open = nextState;
+      navToggle.addEventListener('click', function () {
+        setNav(navToggle.getAttribute('aria-expanded') !== 'true');
       });
-    });
-  }
 
-  function initFaqController() {
-    var faqCards = document.querySelectorAll('.faq-card');
-    if (!faqCards.length) return;
+      /* Escape closes the menu and returns focus to the control that
+         opened it, so keyboard users are never stranded inside it. */
+      navMenu.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+          setNav(false);
+          navToggle.focus();
+        }
+      });
 
-    var searchInput = document.getElementById('faqSearchInput');
-    var filterPills = document.querySelectorAll('.faq-pill');
-    var countLabel = document.getElementById('faqCountLabel');
-    var toggleAllBtn = document.getElementById('faqToggleAllBtn');
-    var noResults = document.getElementById('faqNoResults');
-    var resetBtn = document.getElementById('faqResetBtn');
-    var state = { category: 'all', query: '' };
+      document.addEventListener('click', function (event) {
+        if (
+          navToggle.getAttribute('aria-expanded') === 'true' &&
+          !navMenu.contains(event.target) &&
+          !navToggle.contains(event.target)
+        ) {
+          setNav(false);
+        }
+      });
 
-    function applyFilters() {
-      var trimmed = state.query.trim();
-      var visible = filterFaqCards(faqCards, state.category, trimmed.toLowerCase());
-      updateFaqCountLabel(countLabel, visible, faqCards.length, trimmed, state.category);
-      if (noResults) noResults.classList.toggle('visible', visible === 0);
-      if (trimmed && visible > 0 && visible <= 3) {
-        faqCards.forEach(function (c) { if (c.style.display !== 'none') c.open = true; });
+      /* Re-opening the desktop layout must not leave the menu in the
+         collapsed state the small-screen rules depend on. */
+      var wide = window.matchMedia('(min-width: 75rem)');
+      var syncWidth = function (mq) {
+        if (mq.matches) {
+          setNav(false);
+        }
+      };
+      if (typeof wide.addEventListener === 'function') {
+        wide.addEventListener('change', syncWidth);
       }
     }
 
-    if (searchInput) {
-      searchInput.addEventListener('input', function (e) { state.query = e.target.value; applyFilters(); });
-      searchInput.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') { searchInput.value = ''; state.query = ''; applyFilters(); }
-      });
-    }
-
-    filterPills.forEach(function (pill) {
-      pill.addEventListener('click', function () {
-        filterPills.forEach(function (p) {
-          p.classList.remove('active');
-          p.setAttribute('aria-pressed', 'false');
+    /* ---------------- copy buttons ---------------- */
+    /* The buttons ship `hidden`: a button that cannot copy is never shown.
+       They appear only where the Clipboard API exists. */
+    if (navigator.clipboard) {
+      Array.prototype.forEach.call(document.querySelectorAll('.copy-btn[data-copy]'), function (btn) {
+        var code = document.getElementById(btn.getAttribute('data-copy'));
+        if (!code) return;
+        var label = btn.firstChild ? btn.firstChild.nodeValue : '';
+        var done = btn.getAttribute('data-copied') || label;
+        btn.hidden = false;
+        btn.addEventListener('click', function () {
+          navigator.clipboard.writeText(code.textContent.trim()).then(function () {
+            btn.firstChild.nodeValue = done;
+            window.setTimeout(function () { btn.firstChild.nodeValue = label; }, 2000);
+          }, function () {});
         });
-        pill.classList.add('active');
-        pill.setAttribute('aria-pressed', 'true');
-        state.category = pill.getAttribute('data-filter') || 'all';
-        applyFilters();
-      });
-    });
-
-    bindFaqToggleAll(toggleAllBtn, faqCards);
-
-    if (resetBtn) {
-      resetBtn.addEventListener('click', function () {
-        if (searchInput) searchInput.value = '';
-        state.query = '';
-        state.category = 'all';
-        filterPills.forEach(function (p) {
-          var isAll = p.getAttribute('data-filter') === 'all';
-          p.classList.toggle('active', isAll);
-          p.setAttribute('aria-pressed', String(isAll));
-        });
-        applyFilters();
       });
     }
-  }
 
-  /* 5. A code block that still scrolls gets a tab stop, so its scroll
-     region is reachable from the keyboard. */
-  function initCodeBlocks() {
-    document.querySelectorAll('.content-body pre').forEach(function (pre) {
-      var scrolls = pre.scrollWidth > pre.clientWidth || pre.scrollHeight > pre.clientHeight;
-      if (scrolls && !pre.hasAttribute('tabindex')) pre.setAttribute('tabindex', '0');
-    });
-  }
+    /* ---------------- theme mode (system / light / dark) ---------------- */
+    /* Three states, not two. A two-way switch gives no way back to following
+       the operating system once it has been touched: the first click stamps
+       `data-theme` and nothing ever removes it. "system" is therefore part of
+       the cycle, represented by the *absence* of the attribute and of the
+       stored value -- exactly what theme-init.js already expects. */
+    var mode = document.getElementById('mode-toggle');
+    var modeState = document.getElementById('mode-state');
 
-  function init() {
-    initCodeBlocks();
-    placeSearch();
-    initThemeToggle();
-    initNavigationDrawer();
-    initFaqController();
-  }
+    if (mode && modeState) {
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+      var order = ['system', 'light', 'dark'];
+      var labels = {
+        system: modeState.textContent.trim(),
+        light: mode.getAttribute('data-label-light') || 'Light',
+        dark: mode.getAttribute('data-label-dark') || 'Dark'
+      };
 
-  placeSearch();
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
+      var current = function () {
+        var set = root.getAttribute('data-theme');
+        return set === 'light' || set === 'dark' ? set : 'system';
+      };
+
+      var apply = function (next) {
+        if (next === 'system') {
+          root.removeAttribute('data-theme');
+          try {
+            localStorage.removeItem('theme');
+          } catch (e) {
+            /* Storage unavailable: the choice applies for this page only. */
+          }
+        } else {
+          root.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('theme', next);
+          } catch (e) {
+            /* Storage unavailable: the choice applies for this page only. */
+          }
+        }
+        modeState.textContent = labels[next];
+      };
+
+      modeState.textContent = labels[current()];
+
+      mode.addEventListener('click', function () {
+        apply(order[(order.indexOf(current()) + 1) % order.length]);
+      });
+
+      /* While the visitor is following the OS, reflect its changes. */
+      if (typeof prefersDark.addEventListener === 'function') {
+        prefersDark.addEventListener('change', function () {
+          if (!root.hasAttribute('data-theme')) {
+            modeState.textContent = labels.system;
+          }
+        });
+      }
+    }
+
+  });
 })();
+
+/* lang-switch:start
+   The language selector every theme shares. Source:
+   shared/lang-switch/lang-switch.js; `python3 scripts/lang_switch.py sync`
+   copies it here. The menu is a <details> that works without script; this
+   adds what a disclosure lacks: Escape closes it and returns focus to the
+   toggle, and a click or tap outside closes it. Each entry also takes the
+   page's own same-origin hreflang alternate, so a theme built without the
+   i18n plugin (which rewrites data-lang entries) still links to this page's
+   translation rather than the locale home. When the menu opens it is
+   nudged sideways, if need be, to stay inside the viewport: where the
+   toggle sits in a header row varies by theme and by width. */
+(function langSwitch() {
+  "use strict";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll("details.ap-lang"));
+  if (!boxes.length) return;
+  var alternates = {};
+  document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (link) {
+    var code = (link.getAttribute("hreflang") || "").slice(0, 2).toLowerCase();
+    if (!code || code === "x-" || alternates[code]) return;
+    try {
+      var url = new URL(link.getAttribute("href"), window.location.href);
+      if (url.origin === window.location.origin) alternates[code] = url.pathname + url.search + url.hash;
+    } catch (err) { /* keep the entry's own link */ }
+  });
+  boxes.forEach(function (box) {
+    box.querySelectorAll(".ap-lang-item[data-lang]").forEach(function (item) {
+      var target = alternates[item.getAttribute("data-lang")];
+      if (target) item.setAttribute("href", target);
+    });
+  });
+  function keepInView(box) {
+    var menu = box.querySelector(".ap-lang-menu");
+    if (!menu) return;
+    menu.style.removeProperty("translate");
+    if (!box.open) return;
+    var rect = menu.getBoundingClientRect();
+    var edge = 8;
+    var shift = 0;
+    if (rect.left < edge) shift = edge - rect.left;
+    else if (rect.right > window.innerWidth - edge) shift = window.innerWidth - edge - rect.right;
+    if (shift) menu.style.setProperty("translate", Math.round(shift) + "px 0");
+  }
+  boxes.forEach(function (box) {
+    box.addEventListener("toggle", function () { keepInView(box); });
+  });
+  window.addEventListener("resize", function () { boxes.forEach(keepInView); });
+  document.addEventListener("click", function (event) {
+    boxes.forEach(function (box) {
+      if (box.open && !box.contains(event.target)) box.open = false;
+    });
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+    boxes.forEach(function (box) {
+      if (!box.open) return;
+      var inside = box.contains(document.activeElement);
+      box.open = false;
+      if (inside) {
+        var toggle = box.querySelector("summary");
+        if (toggle) toggle.focus();
+      }
+    });
+  });
+})();
+/* lang-switch:end */

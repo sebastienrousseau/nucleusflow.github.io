@@ -21,3 +21,8 @@ Content Security Policy (CSP), and Subresource Integrity (SRI) hashes.
 Site compilation produces deterministic HTML, sitemaps, and feeds. Color contrast
 and regression tests are automated in CI. Output files are generated from templates
 and never edited manually.
+
+## Update
+
+- 2026-12-30: the Visage layouts are replaced by the ssg-themes `opensource` theme,
+  still on Skeletonic CSS, and `ssg` is 0.0.77.

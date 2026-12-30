@@ -9,7 +9,18 @@ import glob
 import os
 import sys
 
-REQUIRED_KEYS = ("title", "description", "layout", "permalink")
+REQUIRED_KEYS = (
+    "title",
+    "description",
+    "layout",
+    "permalink",
+    "eyebrow",
+    "headline",
+    "lead",
+    "brand_name",
+    "form_origin",
+    "licence_href",
+)
 
 
 def frontmatter_keys(content):

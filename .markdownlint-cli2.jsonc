@@ -1,9 +1,17 @@
+// markdownlint configuration (npx markdownlint-cli2, run in CI).
 {
   "config": {
-    "default": true,
+    // Tables, URLs and long code references cannot wrap.
     "MD013": false,
+    // The pages in _posts/ are built from HTML blocks.
+    "MD033": false,
+    // Files may open with an SPDX comment, before the heading.
+    "MD041": false,
+    // Keep-a-Changelog repeats "### Added" under each release.
     "MD024": { "siblings_only": true },
-    "MD033": false
+    // The README template groups its contents under bold labels.
+    "MD036": false
   },
-  "ignores": ["public/**", "templates/**", ".git/**"]
+  "globs": ["**/*.md"],
+  "ignores": [".git/**", "public/**", ".theme/**", "**/node_modules/**"]
 }

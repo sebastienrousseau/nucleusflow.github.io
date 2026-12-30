@@ -9,231 +9,140 @@ date: "2026-10-31"
 language: "en-GB"
 layout: "index"
 permalink: "https://nucleusflow.com/"
+eyebrow: "Rust content processing, open source"
+headline: "Compile static pages in microseconds"
+lead: "NucleusFlow is a static site generator and content pipeline in memory-safe Rust. It turns CommonMark and GFM, YAML 1.2 frontmatter and cached Handlebars templates into validated, minified HTML5 in about 28 µs per page, as a crate you embed or a command line you run."
+label_see_features: "See supported formats"
+hero_code_caption: "Install, scaffold and build"
+hero_code: "# Install the crate and CLI\ncargo install --locked \\\n  nucleusflow\n\n# Scaffold from the docs template\nnucleusflow new docs-portal \\\n  --template docs\ncd docs-portal\n\n# Build and minify\nnucleusflow build --minify \\\n  --content-dir content \\\n  --output-dir public"
+numbers_title: "Measured per page"
+numbers_lead: "Median times from Criterion on an Apple M4 with Rust 1.89.0. The benchmarks page has the method and the command to run them yourself."
+metric_1_value: "~28.0 µs"
+metric_1_title: "Whole pipeline: read, parse, render, minify and write"
+metric_2_value: "~4.2 µs"
+metric_2_title: "Markdown and YAML 1.2 frontmatter"
+metric_3_value: "~12.5 µs"
+metric_3_title: "Handlebars template render"
+metric_4_value: "~8.1 µs"
+metric_4_title: "HTML5 validation and minification"
+features_eyebrow: "Engine architecture"
+features_title: "Three stages, one Rust pipeline"
+features_lead: "Each stage is a trait you can swap, mock or embed on its own. Share the same code between your command-line builds, CI jobs and web services."
+feature_1_title: "ContentProcessor"
+feature_1_text: "Extracts YAML 1.2 frontmatter with noyalib, parses CommonMark and GFM tables, footnotes and strikethrough with pulldown-cmark, builds a table of contents and enforces an HTML tag allowlist."
+feature_1_href: "formats/"
+feature_1_link: "Supported formats"
+feature_2_title: "HandlebarsRenderer"
+feature_2_text: "Compiles .hbs templates once and caches them behind a parking_lot::RwLock. Supports nested partials, custom TemplateHelper types, balanced-brace checks and strict variable validation."
+feature_2_href: "api/"
+feature_2_link: "API reference"
+feature_3_title: "HtmlGenerator"
+feature_3_text: "Checks HTML5 tag balance, including void and optional-close elements, injects escaped meta tags into the head, minifies HTML, CSS and JS with minify-html, and copies static assets."
+feature_3_href: "architecture/"
+feature_3_link: "Pipeline architecture"
+feature_4_title: "A crate and a command line"
+feature_4_text: "Published on crates.io as both a library and a standalone binary, for Linux, macOS and Windows. Rust 1.89.0 or newer."
+feature_4_href: "getting-started/"
+feature_4_link: "Install it"
+feature_5_title: "Bounded resources"
+feature_5_text: "Explicit limits on content, metadata, template and cache sizes, so an untrusted or malformed file cannot exhaust memory."
+feature_5_href: "security/"
+feature_5_link: "The limits"
+feature_6_title: "Production workflows"
+feature_6_text: "Documentation portals, pipelines embedded in Rust web services, sanitized user Markdown and CI publishing."
+feature_6_href: "use-cases/"
+feature_6_link: "Use cases"
+commands_eyebrow: "Command line"
+commands_title: "Three commands to a live site"
+commands_lead: "Scaffold a project, build it, then preview it while you edit."
+command_1_badge: "nucleusflow new"
+command_1_title: "Scaffold"
+command_1_text: "Start from the blog, docs or portfolio template, with content, templates and configuration in place."
+command_1_href: "getting-started/"
+command_1_link: "Getting started"
+command_2_badge: "nucleusflow build"
+command_2_title: "Build"
+command_2_text: "Run every Markdown file through your Handlebars layouts and write HTML5, minified with --minify."
+command_2_href: "api/"
+command_2_link: "Every option"
+command_3_badge: "nucleusflow serve"
+command_3_title: "Preview"
+command_3_text: "Serve the output on port 3000 and pick up file changes with --watch."
+command_3_href: "getting-started/"
+command_3_link: "Preview locally"
+trust_eyebrow: "Security"
+trust_title: "Memory-safe Rust with strict input boundaries"
+trust_lead: "Every module is built under forbid(unsafe_code), and every path and tag is checked before use."
+trust_text: "Path traversal is rejected by a property-tested sanitize_path (ADR-0003), rendered HTML is held to an explicit tag allowlist, and builds make no outbound network calls."
+trust_1_value: "0"
+trust_1_title: "unsafe blocks, enforced by the compiler (ADR-0001)"
+trust_2_value: "10 MB"
+trust_2_title: "limit on one content file"
+trust_3_value: "1 MB"
+trust_3_title: "limit on one template"
+trust_4_value: "0"
+trust_4_title: "telemetry or analytics requests"
+label_read_security: "Read the security page"
+label_get_started: "Get started"
+brand_name: "NucleusFlow"
+nav_extra_label: "Benchmarks"
+nav_extra_url: "/benchmarks/"
+nav_install_label: "Install"
+nav_install_href: "getting-started/"
+nav_repo_label: "NucleusFlow source code"
+label_features: "Formats"
+slug_features: "formats/"
+slug_contribute: "contributing/"
+slug_documentation: "api/"
+label_command_reference: "API and CLI reference"
+slug_migration: "architecture/"
+migration_label: "Architecture"
+label_verifying: "Security"
+label_api_reference: "Rust docs (docs.rs)"
+slug_made_with: "made-with-ssg/"
+favicon_url: "https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg"
+touch_icon_url: "https://cloudcdn.pro/nucleusflow/v1/icons/192x192.png"
 logo: "https://cloudcdn.pro/nucleusflow/v1/logos/nucleusflow.svg"
-banner: "https://cloudcdn.pro/stocks/images/corporate-finance-1200.webp"
-banner_alt: "NucleusFlow - Fast, Secure Rust Static Site Generator & Content Pipeline"
-author_url: "https://sebastienrousseau.com/"
-copyright_year: "2026"
-licence_note: "Dual-licensed under Apache-2.0 or MIT."
-tagline: "Fast, flexible, and secure static site generator and content processing pipeline in Rust with zero unsafe code."
-license_url: "https://opensource.org/licenses/Apache-2.0"
-favicon_ico: "https://cloudcdn.pro/nucleusflow/v1/favicon.ico"
-touch_icon: "https://cloudcdn.pro/nucleusflow/v1/icons/192x192.png"
-img_origin: "https://cloudcdn.pro"
+og_image: "https://cloudcdn.pro/stocks/images/corporate-finance-1200.webp"
+og_image_width: "1200"
+og_image_height: "742"
 form_origin: "https://formspree.io"
-og_locale: "en_GB"
+app_id: "software"
+app_name: "NucleusFlow"
+app_description: "Fast, flexible, and secure static site generator and content processing pipeline in Rust with zero unsafe code."
+app_os: "Linux, macOS, Windows"
+app_language: "Rust"
+app_price_currency: "GBP"
+app_license: "[\"https://opensource.org/licenses/Apache-2.0\", \"https://opensource.org/licenses/MIT\"]"
+repo_url: "https://github.com/sebastienrousseau/nucleusflow"
+repo_label: "Source code"
+package_url: "https://crates.io/crates/nucleusflow"
+package_label: "crates.io"
+api_url: "https://docs.rs/nucleusflow"
+author_name: "Sebastien Rousseau"
+author_url: "https://sebastienrousseau.com/"
+author_same_as: "https://github.com/sebastienrousseau"
+licence_href: "terms/"
+footer_tagline: "Fast, flexible, and secure static site generator and content processing pipeline in Rust with zero unsafe code."
+copyright_year: "2026"
+copyright_url: "https://sebastienrousseau.com/"
+copyright_holder: "Sebastien Rousseau"
+licence_note: "Dual-licensed under Apache-2.0 or MIT."
 ---
 
+## From Markdown source to minified HTML5
 
+1. **Extract**: check the 10 MB content limit and the file path, then parse YAML 1.2 frontmatter (noyalib 0.0.58) into Schema.org JSON-LD metadata.
+2. **Parse**: turn CommonMark and GFM into sanitized HTML with a table of contents (pulldown-cmark 0.13.5, about 4.2 µs).
+3. **Render**: evaluate the compiled layouts, partials and helpers from the template cache (handlebars 6.2, about 12.5 µs).
+4. **Minify**: check tag balance, inject escaped meta tags and collapse whitespace in HTML, CSS and JS (minify-html 0.18.1, about 8.1 µs).
 
-<section class="visage-intro" aria-labelledby="hero-heading">
-<div class="wrap">
-<p class="lilac-label">Rust Content Processing · Open Source</p>
-<h1 id="hero-heading">Compile static pages in <em>microseconds.</em><br>Zero unsafe code. Zero telemetry.</h1>
-<p>An open-source, high-throughput static site generator and content processing pipeline engineered in pure memory-safe Rust. Converts CommonMark + GFM with YAML 1.2 frontmatter and cached Handlebars templates into validated, minified HTML5 in ~28.0 µs per page as both an embeddable crate and standalone CLI.</p>
-<div class="actions">
-<a class="primary" href="/getting-started/">Install CLI &amp; Crate</a>
-<a href="/formats/">Explore Supported Formats</a>
-</div>
-<ul class="hero-assurances">
-<li>#![forbid(unsafe_code)] Rust Core</li>
-<li>~28.0 µs Single-Page Pipeline</li>
-<li>Library Crate + Standalone CLI</li>
-</ul>
-</div>
-</section>
-
-<section class="trust-strip" aria-label="Platform guarantees">
-<div class="wrap">
-<ul>
-<li>
-<b>~28.0 µs / Page</b>
-<span>End-to-end read, Markdown parse, Handlebars render, HTML5 minification, and write.</span>
-</li>
-<li>
-<b>~4.2 µs Markdown + YAML</b>
-<span>CommonMark + GFM tables/footnotes (`pulldown-cmark`) and YAML 1.2 frontmatter (`noyalib`).</span>
-</li>
-<li>
-<b>~12.5 µs Template Render</b>
-<span>Thread-safe `parking_lot::RwLock` compiled Handlebars template cache with partials and helpers.</span>
-</li>
-<li>
-<b>Zero Unsafe Code</b>
-<span>Crate-wide `#![forbid(unsafe_code)]`, HTML allowlist sanitization, and path traversal rejection.</span>
-</li>
-</ul>
-</div>
-</section>
-
-<section class="analysis-stage" id="workflows" aria-labelledby="workflows-heading">
-<div class="wrap image-shell">
-<picture>
-<source media="(max-width: 40rem)" srcset="https://cloudcdn.pro/stocks/images/getty-images-LaU3HadwEeE-unsplash-320.webp 320w, https://cloudcdn.pro/stocks/images/getty-images-LaU3HadwEeE-unsplash-640.webp 640w, https://cloudcdn.pro/stocks/images/getty-images-LaU3HadwEeE-unsplash-1200.webp 1200w" sizes="100vw">
-<img src="https://cloudcdn.pro/stocks/images/getty-images-LaU3HadwEeE-unsplash-1200.webp" srcset="https://cloudcdn.pro/stocks/images/getty-images-LaU3HadwEeE-unsplash-640.webp 640w, https://cloudcdn.pro/stocks/images/getty-images-LaU3HadwEeE-unsplash-1200.webp 1200w, https://cloudcdn.pro/stocks/images/getty-images-LaU3HadwEeE-unsplash-1920.webp 1920w" sizes="(max-width: 40rem) 100vw, 80rem" width="1200" height="675" alt="High-throughput Rust content pipeline and static site compilation dashboard" loading="lazy" decoding="async">
-</picture>
-<div class="consultation-card">
-<p class="lilac-label">Composable Rust Architecture</p>
-<h2 id="workflows-heading">Embeddable Pipeline for Modern Engineering</h2>
-<p>Stop maintaining separate Markdown parsers for backend services and monolithic binaries for documentation portals. Share the exact same trait-driven Rust pipeline across your CLI builds, CI/CD jobs, and web microservices.</p>
-<a class="primary" href="/use-cases/">View Production Workflows <span aria-hidden="true">↗</span></a>
-</div>
-</div>
-</section>
-
-<section class="visage-features" id="features" aria-labelledby="features-heading">
-<div class="wrap">
-<header class="section-heading">
-<p class="lilac-label">Engine Architecture</p>
-<h2 id="features-heading">Engineered for deterministic safety.</h2>
-<p>Three-stage trait pipeline combining memory-safe Rust execution, bounded DoS budgets, and dual Apache-2.0 or MIT licensing.</p>
-</header>
-<div class="three-cells">
-<article>
-<span>01</span>
-<h3>ContentProcessor (Stage 1)</h3>
-<p>Extracts YAML 1.2 frontmatter via noyalib, parses CommonMark + GFM tables, footnotes, and strikethrough via pulldown-cmark, generates semantic TOC navigation, and enforces an explicit HTML tag allowlist.</p>
-</article>
-<article>
-<span>02</span>
-<h3>HandlebarsRenderer (Stage 2)</h3>
-<p>Compiles and caches .hbs templates in a thread-safe parking_lot::RwLock registry. Supports nested partials, custom TemplateHelper implementations, balanced-brace checks, and strict variable validation.</p>
-</article>
-<article>
-<span>03</span>
-<h3>HtmlGenerator (Stage 3)</h3>
-<p>Verifies HTML5 structural tag balance across void and optional-close elements, injects escaped meta tags into head, minifies HTML/CSS/JS in ~8.1 µs via minify-html, and manages static asset caching.</p>
-</article>
-</div>
-</div>
-</section>
-
-<section class="visage-process" id="process" aria-labelledby="process-heading">
-<div class="wrap">
-<p class="lilac-label">The Processing Pipeline</p>
-<h2 id="process-heading">From Markdown source to minified HTML5.</h2>
-<div class="process-grid">
-<article>
-<b>1</b>
-<h3>Extract</h3>
-<p>Validate 10 MB content budgets, sanitize file paths, and parse YAML 1.2 frontmatter into Schema.org JSON-LD metadata.</p>
-<small>noyalib 0.0.58 frontmatter engine</small>
-</article>
-<article>
-<b>2</b>
-<h3>Parse</h3>
-<p>Transform CommonMark + GFM tables, footnotes, and strikethrough into sanitized HTML with automated Table of Contents.</p>
-<small>~4.2 µs pulldown-cmark 0.13.5</small>
-</article>
-<article>
-<b>3</b>
-<h3>Render</h3>
-<p>Evaluate compiled .hbs Handlebars layouts, partials, and custom helpers from the concurrent RwLock cache.</p>
-<small>~12.5 µs handlebars 6.2 render</small>
-</article>
-<article>
-<b>4</b>
-<h3>Minify</h3>
-<p>Verify HTML5 tag balance, inject escaped meta tags, and collapse HTML, inline CSS, and JS whitespace.</p>
-<small>~8.1 µs minify-html 0.18.1</small>
-</article>
-</div>
-</div>
-</section>
-
-<section class="analysis-stage" id="architecture-preview" aria-labelledby="arch-heading">
-<div class="wrap image-shell">
-<picture>
-<source media="(max-width: 40rem)" srcset="https://cloudcdn.pro/stocks/images/vadim-sherbakov-xS_RzdD5CFE-320.webp 320w, https://cloudcdn.pro/stocks/images/vadim-sherbakov-xS_RzdD5CFE-640.webp 640w, https://cloudcdn.pro/stocks/images/vadim-sherbakov-xS_RzdD5CFE-1200.webp 1200w" sizes="100vw">
-<img src="https://cloudcdn.pro/stocks/images/vadim-sherbakov-xS_RzdD5CFE-1200.webp" srcset="https://cloudcdn.pro/stocks/images/vadim-sherbakov-xS_RzdD5CFE-640.webp 640w, https://cloudcdn.pro/stocks/images/vadim-sherbakov-xS_RzdD5CFE-1200.webp 1200w, https://cloudcdn.pro/stocks/images/vadim-sherbakov-xS_RzdD5CFE-1920.webp 1920w" sizes="(max-width: 40rem) 100vw, 80rem" width="1200" height="675" alt="London architectural skyline at night representing high-assurance Rust infrastructure" loading="lazy" decoding="async">
-</picture>
-<div class="consultation-card">
-<p class="lilac-label">High-Performance Pipeline</p>
-<h2 id="arch-heading">Deterministic Execution at Enterprise Scale</h2>
-<p>Engineered for documentation portals and backend services requiring bounded memory budgets, lock-free read concurrency, and zero unsafe blocks.</p>
-<a class="primary" href="/architecture/">View Architecture Blueprint <span aria-hidden="true">↗</span></a>
-</div>
-</div>
-</section>
-
-<section class="terminal-stage" aria-labelledby="quickstart-heading">
-<div class="wrap terminal-grid">
-<div>
-<p class="lilac-label">Developer Quickstart</p>
-<h2 id="quickstart-heading">Install via Cargo, Homebrew, or Nix in Seconds</h2>
-<p>Run as a standalone CLI binary to scaffold, build, and live-serve static sites, or add the crate to your Cargo.toml to embed the pipeline in Rust.</p>
-<div class="actions">
-<a class="primary" href="/getting-started/">Full Documentation →</a>
-<a href="/api/">API &amp; CLI Reference</a>
-</div>
-</div>
-<div class="terminal-box">
-<div class="terminal-bar">
-<span class="terminal-dot dot-red"></span>
-<span class="terminal-dot dot-yellow"></span>
-<span class="terminal-dot dot-green"></span>
-<span class="terminal-title">bash - nucleusflow</span>
-</div>
-<div class="terminal-body">
-<div class="t-line"><span class="t-comment">&#35; 1. Install standalone CLI and Rust crate (v0.0.11)</span></div>
-<div class="t-line"><span class="t-prompt">$</span>cargo install nucleusflow --locked</div>
-<div class="t-line"><span class="t-prompt">$</span>nucleusflow new docs-portal --template docs</div>
-<div class="t-line"><span class="t-comment">&#35; 2. Compile CommonMark + Handlebars with HTML5 minification</span></div>
-<div class="t-line"><span class="t-prompt">$</span>nucleusflow build --content-dir content --output-dir public --minify</div>
-<div class="t-line"><span class="t-comment">&#35; 3. Deterministic pipeline output (~28.0 µs / page)</span></div>
-<div class="t-line">{ <span class="t-key">&quot;status&quot;</span>: <span class="t-val">&quot;COMPLETED&quot;</span>, <span class="t-key">&quot;latency_us&quot;</span>: <span class="t-val">28.0</span>, <span class="t-key">&quot;unsafe_blocks&quot;</span>: <span class="t-val">0</span> }</div>
-</div>
-</div>
-</div>
-</section>
-
-<section class="privacy-panel" aria-labelledby="privacy-heading">
-<div class="wrap privacy-grid">
-<p class="lilac-label">Defense-in-Depth Security</p>
-<div>
-<h2 id="privacy-heading">Memory-safe Rust with strict input boundaries.</h2>
-<p>NucleusFlow enforces #![forbid(unsafe_code)] across every module (ADR-0001), rejects path traversal via property-tested sanitize_path (ADR-0003), sanitizes HTML against an explicit tag allowlist, and caps input budgets with zero outbound network calls.</p>
-</div>
-<a href="/security/">Read Security Architecture <span aria-hidden="true">↓</span></a>
-</div>
-</section>
-
-<section class="visage-faq" id="faq" aria-labelledby="faq-heading">
-<div class="wrap faq-layout">
-<header>
-<p class="lilac-label">Clear Answers</p>
-<h2 id="faq-heading">Frequently Asked Questions</h2>
-</header>
-<div>
-<details>
-<summary>Can I use NucleusFlow as a Rust library as well as a CLI binary?</summary>
-<p>Yes. Unlike monolithic static site binaries such as Hugo or Zola, NucleusFlow is published on Crates.io as both a library crate (nucleusflow) and a standalone CLI binary. You can embed ContentProcessor, HandlebarsRenderer, HtmlGenerator, or the NucleusFlow orchestrator directly inside your Rust services.</p>
-</details>
-<details>
-<summary>Which Markdown, frontmatter, and template formats are supported?</summary>
-<p>NucleusFlow parses CommonMark plus GitHub Flavored Markdown (tables, footnotes, strikethrough) via pulldown-cmark 0.13.5, extracts YAML 1.2 frontmatter via noyalib 0.0.58, compiles Handlebars (.hbs) templates via handlebars 6.2, and minifies HTML5 via minify-html 0.18.1.</p>
-</details>
-<details>
-<summary>What is the Minimum Supported Rust Version (MSRV)?</summary>
-<p>NucleusFlow requires Rust 1.89.0 or newer (2021 Edition). This floor is enforced at compile time via Cargo.toml and build.rs and verified in CI.</p>
-</details>
-<details>
-<summary>Is NucleusFlow open source and available for commercial use?</summary>
-<p>Yes. NucleusFlow is dual-licensed under the Apache-2.0 and MIT open-source licenses, allowing commercial and open-source embedding without copyleft restrictions.</p>
-</details>
-</div>
-</div>
-</section>
-
-<section class="visage-closing" aria-labelledby="visage-close">
-<div class="wrap">
-<div>
-<p class="lilac-label">Developer Quickstart</p>
-<h2 id="visage-close">Content pipelines are core infrastructure.<br><em>Yours should be memory-safe and instant.</em></h2>
-</div>
-<div>
-<p>Get started in minutes with the Rust library crate or CLI binary across Linux, macOS, and Windows.</p>
-<a class="primary" href="/getting-started/">Install NucleusFlow</a>
-</div>
+<section class="faq" aria-labelledby="faq-heading">
+<h2 id="faq-heading" class="faq-title">Questions</h2>
+<div class="faq-list">
+<details class="faq-item"><summary>Can I use NucleusFlow as a Rust library as well as a CLI binary?</summary><div class="faq-answer"><p>Yes. Unlike monolithic static site binaries such as Hugo or Zola, NucleusFlow is published on Crates.io as both a library crate (nucleusflow) and a standalone CLI binary. You can embed ContentProcessor, HandlebarsRenderer, HtmlGenerator, or the NucleusFlow orchestrator directly inside your Rust services.</p></div></details>
+<details class="faq-item"><summary>Which Markdown, frontmatter, and template formats are supported?</summary><div class="faq-answer"><p>NucleusFlow parses CommonMark plus GitHub Flavored Markdown (tables, footnotes, strikethrough) via pulldown-cmark 0.13.5, extracts YAML 1.2 frontmatter via noyalib 0.0.58, compiles Handlebars (.hbs) templates via handlebars 6.2, and minifies HTML5 via minify-html 0.18.1.</p></div></details>
+<details class="faq-item"><summary>What is the Minimum Supported Rust Version (MSRV)?</summary><div class="faq-answer"><p>NucleusFlow requires Rust 1.89.0 or newer (2021 Edition). This floor is enforced at compile time via Cargo.toml and build.rs and verified in CI.</p></div></details>
+<details class="faq-item"><summary>Is NucleusFlow open source and available for commercial use?</summary><div class="faq-answer"><p>Yes. NucleusFlow is dual-licensed under the Apache-2.0 and MIT open-source licenses, allowing commercial and open-source embedding without copyleft restrictions.</p></div></details>
 </div>
 </section>

@@ -173,7 +173,7 @@
           "name": "Sebastien Rousseau"
         }
       ],
-      "content_html": "How nucleusflow.com is compiled using the Rust Static Site Generator (ssg 0.0.77) and styled with the Skeletonic CSS Visage design system.",
+      "content_html": "How nucleusflow.com is compiled using the Rust Static Site Generator (ssg 0.0.77) and styled with the Opensource theme and Skeletonic CSS.",
       "date_modified": "",
       "date_published": "",
       "id": "https://nucleusflow.com/made-with-ssg/",
@@ -188,7 +188,7 @@
           "name": "Sebastien Rousseau"
         }
       ],
-      "content_html": "You are currently offline. Cached NucleusFlow documentation pages remain accessible through the Service Worker.",
+      "content_html": "This NucleusFlow page needs a network connection. The command-line help and manual page work without one.",
       "date_modified": "",
       "date_published": "",
       "id": "https://nucleusflow.com/offline/",

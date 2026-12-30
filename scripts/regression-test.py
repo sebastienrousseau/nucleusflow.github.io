@@ -4,6 +4,7 @@
 """Regression checks on the built public/ tree that Cloudflare serves."""
 
 import os
+import re
 import sys
 
 REQUIRED_FILES = (
@@ -24,10 +25,11 @@ SECURITY_FIELDS = (
     "Canonical: https://nucleusflow.com/.well-known/security.txt",
 )
 ENGINE_MARKERS = (
-    ("applyTheme", "Theme Switcher"),
-    ("placeSearch", "Search slot placement"),
-    ("navbarToggle", "Mobile Nav toggle"),
+    ("mode-toggle", "Theme Switcher"),
+    ("data-ssg-search", "Search slot placement"),
+    ("navToggle", "Mobile Nav toggle"),
 )
+CSP_META = re.compile(r'<meta\s+http-equiv="Content-Security-Policy"\s+content="default-src')
 
 
 def _read(path):
@@ -84,7 +86,7 @@ def check_html_pages(site_dir):
     for hf in glob_html(site_dir):
         rel = os.path.relpath(hf, site_dir)
         c = _read(hf)
-        if '<meta http-equiv="Content-Security-Policy"' not in c:
+        if not CSP_META.search(c):
             errors.append(f"{rel} missing CSP meta tag")
         if 'class="skip-link"' not in c:
             errors.append(f"{rel} missing skip-link")

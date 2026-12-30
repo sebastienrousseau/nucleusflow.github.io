@@ -8,13 +8,13 @@ help:
 	@echo "Available Makefile targets:"
 	@echo "  make build      - Compile static site using Rust static-site-generator"
 	@echo "  make audit      - Run WCAG 2.2 AAA checks and SSG audit"
-	@echo "  make contrast   - Verify color tokens against WCAG 2.2 AAA math ratios"
+	@echo "  make contrast   - Check the stylesheet's colours against WCAG 2.2 AAA"
 	@echo "  make validate   - Validate Markdown frontmatter schema integrity"
-	@echo "  make lint       - Validate README, release versions, notes, and SPDX headers"
+	@echo "  make lint       - Validate README, release versions, notes, SPDX headers, and dependencies"
 	@echo "  make test       - Run automated regression tests"
 	@echo "  make verify     - Run full gate: lint, test, audit"
 	@echo "  make serve      - Serve compiled site locally from public/"
-	@echo "  make theme-sync THEME_DIR=<ssg-themes>/themes/pipeline - copy _layouts/ from the theme"
+	@echo "  make theme-sync THEME_DIR=<ssg-themes>/themes/opensource - copy _layouts/ from the theme"
 	@echo "  make clean      - Remove build artifacts and temporary files"
 
 # public/ is what Cloudflare Workers static assets serve (wrangler.jsonc).
@@ -26,10 +26,11 @@ build:
 	@ssg build --content _posts --template _layouts --output public
 	@python3 scripts/post-build.py
 	@python3 scripts/prune-output.py public
+	@python3 scripts/bundle-css.py public
 	@ssg audit -f ssg.toml -o public --severity warn --fail-on warn
 	@python3 scripts/check-seo.py public https://nucleusflow.com
 
-# The layouts come from the pipeline theme in ssg-themes.github.io; CI
+# The layouts come from the opensource theme in ssg-themes.github.io; CI
 # fails when _layouts/ differs from the theme at its pinned commit.
 theme-sync:
 	@test -d "$(THEME_DIR)/_layouts" || { echo "theme not found at $(THEME_DIR) (set THEME_DIR)"; exit 1; }
@@ -45,7 +46,6 @@ audit: contrast validate
 	ssg audit -f ssg.toml -o public --severity warn --fail-on warn
 
 contrast:
-	@python3 scripts/audit-contrast.py
 	@python3 audit/contrast.py
 
 validate:
@@ -56,6 +56,7 @@ lint:
 	@python3 scripts/validate_readme.py
 	@python3 scripts/release_notes.py --check
 	@python3 scripts/validate_spdx_headers.py
+	@python3 scripts/dependency-gate.py
 
 verify: lint test audit
 

@@ -9,8 +9,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [0.0.2] - Unreleased
 
+### Added
+
+- CI checks the README's shape, lints Markdown and holds third-party
+  dependencies to a baseline that only shrinks. Issue forms and a pull request
+  template.
+
+### Fixed
+
+- The required "WCAG 2.2 AAA & Lighthouse" check installed its tools and ran
+  neither. It now runs Lighthouse on five pages and pa11y on every page.
+- Pages load one stylesheet instead of four, so the first paint is within the
+  1.0 s budget.
+- The home page no longer claims lock-free reads or shows build output the command does not print, and the offline page no longer claims pages are cached.
+- The privacy page names the storage key the theme control uses.
+
+### Removed
+
+- The root copies of `main.js`, `styles.css`, `theme-init.js` and `skeletonic.min.css`, which the build did not use.
+
 ### Changed
 
+- The architecture page's build diagram is Mermaid.
 - The Cloudflare Workers say what they are: `nucleusflow` is now `nucleusflow-site` and
   `nucleusflow-preview` is now `nucleusflow-site-preview`. The route and the site are
   unchanged.
@@ -18,8 +38,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Bumped the GitHub Actions group from #11 (`actions/setup-node` 7.2.0, `github/codeql-action` 4.39.5, `ossf/scorecard-action` 2.6.0).
 - Hosting moved from GitHub Pages to Cloudflare Workers static assets (`wrangler.jsonc`, `worker/notFound.js`, `.github/workflows/deploy-cloudflare.yml`): a workers.dev preview on `feat/**` pushes and production on `main`; the missing-page response is the site's 404 page with status 404. The GitHub Pages deploy job is removed.
 - Built with `ssg` 0.0.77, pinned in `mise.toml` and installed in CI from the release archive with its SHA-256 checked.
-- The layouts are the anonymous `pipeline` theme (Pipeline) of ssg-themes; CI fails when `_layouts/` differs from `themes/pipeline` at its pinned commit (`make theme-sync`). The site name, logo, favicons, author, licence line and the image and form origins in the CSP now come from each page's front matter, not the layouts. The CSP no longer allows cdn.jsdelivr.net or every `https:` image host: images load only from cloudcdn.pro.
-- The layouts pass the ssg-themes gallery gates: the mode control's accessible name carries its state ("Colour theme: System"), breadcrumb links and form buttons are 44px targets, code blocks wrap instead of scrolling (reflow at 320px), syntax colours meet 7:1 on the code ground, the FAQ filter is a group of toggle buttons (`aria-pressed`) instead of a tablist without tabs, and the code-window bar is no longer a pseudo-element axe cannot see through.
+- The layouts are the `opensource` theme of ssg-themes, replacing the retired `pipeline` theme; CI fails when `_layouts/` differs from `themes/opensource` at its pinned commit (`make theme-sync`). The site name, favicon, links, author, licence line and form origin come from each page's front matter, not the layouts. Images load only from cloudcdn.pro. Every page keeps its URL.
+- The FAQ groups its eight questions under three headings, without the category filter; the contact form is the theme's, with the same endpoint.
+- `audit/contrast.py` reads the colours from the stylesheet that is served, and replaces two scripts that checked colours written into them.
+- `scripts/post-build.py` gives link previews each page's own description and marks the 404 and offline pages `noindex`; the clean-up written for the old layouts is gone.
+- The licence of the copied theme files is recorded in `REUSE.toml`.
+- Code blocks use the theme's own style, which wraps long lines and meets 7:1; the generator's highlighter colours did neither.
 - `make build` also runs `ssg audit` and `scripts/check-seo.py` on the final tree.
 - The commit-signing principal in `.github/allowed_signers`, `KEYS.asc` and `KEYS.md` is the GitHub noreply address.
 - `public/` is the only build output; the built copy in `docs/` is removed, so `docs/` holds Markdown only. `scripts/prune-output.py` drops generator state, nested sitemap/feed/robots/manifest copies and Pages-only files, and publishes the 404 page as `404.html`.

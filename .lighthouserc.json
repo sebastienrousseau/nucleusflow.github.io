@@ -2,7 +2,14 @@
   "ci": {
     "collect": {
       "staticDistDir": "./public",
-      "numberOfRuns": 3
+      "numberOfRuns": 3,
+      "url": [
+        "http://localhost/index.html",
+        "http://localhost/getting-started/index.html",
+        "http://localhost/api/index.html",
+        "http://localhost/faqs/index.html",
+        "http://localhost/contact/index.html"
+      ]
     },
     "assert": {
       "assertions": {
